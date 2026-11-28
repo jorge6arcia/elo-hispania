@@ -6720,5 +6720,61 @@
   ],
   "ts": 1795647617000,
   "winner": 1
+ },
+ "aoe-524292420": {
+  "aoeMatchId": 524292420,
+  "civs": {
+   "p-18747331": "Wu",
+   "p-215042": "Berbers",
+   "p-6347572": "Japanese",
+   "p-643730": "Armenians",
+   "p-646085": "Burgundians",
+   "p-824070": "Koreans"
+  },
+  "date": "2026-11-28",
+  "durationSec": 1387,
+  "lobby": "Cw Dynamic vs Conquis",
+  "map": "? (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-643730",
+   "p-646085",
+   "p-824070"
+  ],
+  "team2": [
+   "p-215042",
+   "p-6347572",
+   "p-18747331"
+  ],
+  "ts": 1795904829000,
+  "winner": 2
+ },
+ "aoe-524298207": {
+  "aoeMatchId": 524298207,
+  "civs": {
+   "p-18747331": "Wu",
+   "p-215042": "Berbers",
+   "p-6347572": "Japanese",
+   "p-643730": "Armenians",
+   "p-646085": "Burgundians",
+   "p-824070": "Koreans"
+  },
+  "date": "2026-11-28",
+  "durationSec": 984,
+  "lobby": "cw restaurada",
+  "map": "CW7 Crescent (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-646085",
+   "p-643730",
+   "p-824070"
+  ],
+  "team2": [
+   "p-215042",
+   "p-18747331",
+   "p-6347572"
+  ],
+  "ts": 1795906657000,
+  "winner": 2
  }
 }
