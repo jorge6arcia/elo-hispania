@@ -6776,5 +6776,33 @@
   ],
   "ts": 1795906657000,
   "winner": 2
+ },
+ "aoe-524501628": {
+  "aoeMatchId": 524501628,
+  "civs": {
+   "p-1136264": "Lithuanians",
+   "p-1502305": "Celts",
+   "p-15408392": "Bohemians",
+   "p-2286345": "Tatars",
+   "p-24287923": "Poles",
+   "p-9950254": "Turks"
+  },
+  "date": "2026-11-29",
+  "durationSec": 2056,
+  "lobby": "[Rematch] CW 7 Cachopos Voladores vs TdB Dragones",
+  "map": "CW7 Fortress (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1502305",
+   "p-1136264",
+   "p-2286345"
+  ],
+  "team2": [
+   "p-24287923",
+   "p-15408392",
+   "p-9950254"
+  ],
+  "ts": 1795980775000,
+  "winner": 1
  }
 }
