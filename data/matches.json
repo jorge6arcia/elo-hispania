@@ -6804,5 +6804,229 @@
   ],
   "ts": 1795980775000,
   "winner": 1
+ },
+ "aoe-524506163": {
+  "aoeMatchId": 524506163,
+  "civs": {
+   "p-18749773": "Inca",
+   "p-2548076": "Georgians",
+   "p-2569133": "Maya",
+   "p-2589122": "Teutons",
+   "p-4279580": "Malay",
+   "p-5447824": "Ethiopians"
+  },
+  "date": "2026-11-29",
+  "durationSec": 1398,
+  "lobby": "clan wars 7",
+  "map": "CW7 Socotra (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-2569133",
+   "p-5447824",
+   "p-2548076"
+  ],
+  "team2": [
+   "p-2589122",
+   "p-4279580",
+   "p-18749773"
+  ],
+  "ts": 1795983123000,
+  "winner": 2
+ },
+ "aoe-524508688": {
+  "aoeMatchId": 524508688,
+  "civs": {
+   "p-15019418": "Italians",
+   "p-15770941": "Bohemians",
+   "p-1937895": "Wei",
+   "p-214269": "Teutons",
+   "p-329032": "Portuguese",
+   "p-6216515": "Byzantines"
+  },
+  "date": "2026-11-29",
+  "durationSec": 1467,
+  "lobby": "CLAN WARS VII",
+  "map": "CW7 Fortress (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-6216515",
+   "p-329032",
+   "p-214269"
+  ],
+  "team2": [
+   "p-15019418",
+   "p-15770941",
+   "p-1937895"
+  ],
+  "ts": 1795982741000,
+  "winner": 2
+ },
+ "aoe-524510996": {
+  "aoeMatchId": 524510996,
+  "civs": {
+   "p-1136264": "Khmer",
+   "p-1472624": "Saracens",
+   "p-15408392": "Tupi",
+   "p-2286345": "Vikings",
+   "p-24287923": "Portuguese",
+   "p-9950254": "Varangians"
+  },
+  "date": "2026-11-29",
+  "durationSec": 834,
+  "lobby": "[Rematch] CW 7 Cachopos Voladores vs TdB Dragones",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1472624",
+   "p-1136264",
+   "p-2286345"
+  ],
+  "team2": [
+   "p-9950254",
+   "p-24287923",
+   "p-15408392"
+  ],
+  "ts": 1795983189000,
+  "winner": 1
+ },
+ "aoe-524515112": {
+  "aoeMatchId": 524515112,
+  "civs": {
+   "p-1136264": "Japanese",
+   "p-1472624": "Italians",
+   "p-1502305": "Malians",
+   "p-15408392": "Bengalis",
+   "p-24287923": "Malay",
+   "p-9950254": "Saxons"
+  },
+  "date": "2026-11-29",
+  "durationSec": 1800,
+  "lobby": "[Rematch] CW 7 Cachopos Voladores vs TdB Dragones",
+  "map": "CW7 Nomad (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1472624",
+   "p-1502305",
+   "p-1136264"
+  ],
+  "team2": [
+   "p-24287923",
+   "p-15408392",
+   "p-9950254"
+  ],
+  "ts": 1795984233000,
+  "winner": 1
+ },
+ "aoe-524515785": {
+  "aoeMatchId": 524515785,
+  "civs": {
+   "p-15019418": "Ethiopians",
+   "p-15770941": "Shu",
+   "p-1937895": "Burgundians",
+   "p-214269": "Franks",
+   "p-329032": "Maya",
+   "p-6216515": "Saracens"
+  },
+  "date": "2026-11-29",
+  "durationSec": 499,
+  "lobby": "CLAN WARS VII",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-214269",
+   "p-329032",
+   "p-6216515"
+  ],
+  "team2": [
+   "p-1937895",
+   "p-15770941",
+   "p-15019418"
+  ],
+  "ts": 1795985002000,
+  "winner": 2
+ },
+ "aoe-524515934": {
+  "aoeMatchId": 524515934,
+  "civs": {
+   "p-11520176": "Tupi",
+   "p-16504982": "Saxons",
+   "p-3319907": "Burgundians",
+   "p-4299412": "Saracens",
+   "p-5114545": "Bohemians",
+   "p-786723": "Berbers"
+  },
+  "date": "2026-11-29",
+  "durationSec": 1364,
+  "lobby": "Clan Wars VII CW7",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-3319907",
+   "p-16504982",
+   "p-5114545"
+  ],
+  "team2": [
+   "p-786723",
+   "p-11520176",
+   "p-4299412"
+  ],
+  "ts": 1795984714000,
+  "winner": 1
+ },
+ "aoe-524516569": {
+  "aoeMatchId": 524516569,
+  "civs": {
+   "p-18749773": "Sicilians",
+   "p-2443606": "Spanish",
+   "p-2569133": "Vikings",
+   "p-2589122": "Byzantines",
+   "p-4279580": "Vietnamese",
+   "p-5447824": "Malians"
+  },
+  "date": "2026-11-29",
+  "durationSec": 1385,
+  "lobby": "clan wars 7",
+  "map": "CW7 Nomad (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-2443606",
+   "p-2569133",
+   "p-5447824"
+  ],
+  "team2": [
+   "p-4279580",
+   "p-2589122",
+   "p-18749773"
+  ],
+  "ts": 1795985038000,
+  "winner": 1
+ },
+ "aoe-524520297": {
+  "aoeMatchId": 524520297,
+  "civs": {
+   "p-13714194": "Dravidians",
+   "p-17170708": "Lithuanians",
+   "p-305399": "Vikings",
+   "p-3905401": "Huns",
+   "p-4323388": "Malians",
+   "p-59289": "Malay"
+  },
+  "date": "2026-11-29",
+  "durationSec": 602,
+  "lobby": "[Revancha] CW7 Hilariano vs Uxmal",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-305399",
+   "p-17170708",
+   "p-13714194"
+  ],
+  "team2": [
+   "p-4323388",
+   "p-3905401",
+   "p-59289"
+  ],
+  "ts": 1795985776000,
+  "winner": 1
  }
 }
