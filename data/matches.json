@@ -7196,5 +7196,33 @@
   ],
   "ts": 1795989883000,
   "winner": 2
+ },
+ "aoe-524536708": {
+  "aoeMatchId": 524536708,
+  "civs": {
+   "p-18749773": "Saracens",
+   "p-2548076": "Tatars",
+   "p-2569133": "Wu",
+   "p-2589122": "Franks",
+   "p-4279580": "Britons",
+   "p-5447824": "Burgundians"
+  },
+  "date": "2026-11-29",
+  "durationSec": 1579,
+  "lobby": "clan wars 7",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-2569133",
+   "p-2548076",
+   "p-5447824"
+  ],
+  "team2": [
+   "p-18749773",
+   "p-2589122",
+   "p-4279580"
+  ],
+  "ts": 1795991276000,
+  "winner": 2
  }
 }
