@@ -7028,5 +7028,117 @@
   ],
   "ts": 1795985776000,
   "winner": 1
+ },
+ "aoe-524521184": {
+  "aoeMatchId": 524521184,
+  "civs": {
+   "p-13235": "Huns",
+   "p-15019418": "Japanese",
+   "p-15770941": "Magyars",
+   "p-1937895": "Muisca",
+   "p-214269": "Khitans",
+   "p-6216515": "Vikings"
+  },
+  "date": "2026-11-29",
+  "durationSec": 788,
+  "lobby": "CLAN WARS VII",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-13235",
+   "p-214269",
+   "p-6216515"
+  ],
+  "team2": [
+   "p-15770941",
+   "p-1937895",
+   "p-15019418"
+  ],
+  "ts": 1795986029000,
+  "winner": 2
+ },
+ "aoe-524521793": {
+  "aoeMatchId": 524521793,
+  "civs": {
+   "p-16504982": "Britons",
+   "p-3319907": "Varangians",
+   "p-4299412": "Ethiopians",
+   "p-5114545": "Portuguese",
+   "p-6400696": "Armenians",
+   "p-786723": "Khmer"
+  },
+  "date": "2026-11-29",
+  "durationSec": 996,
+  "lobby": "[Revancha] Clan Wars VII CW7",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-16504982",
+   "p-5114545",
+   "p-3319907"
+  ],
+  "team2": [
+   "p-4299412",
+   "p-6400696",
+   "p-786723"
+  ],
+  "ts": 1795986504000,
+  "winner": 1
+ },
+ "aoe-524522816": {
+  "aoeMatchId": 524522816,
+  "civs": {
+   "p-13714194": "Tupi",
+   "p-17170708": "Franks",
+   "p-305399": "Maya",
+   "p-3905401": "Vietnamese",
+   "p-4323388": "Magyars",
+   "p-59289": "Bulgarians"
+  },
+  "date": "2026-11-29",
+  "durationSec": 670,
+  "lobby": "[Revancha] CW7 Hilariano vs Uxmal",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-17170708",
+   "p-305399",
+   "p-13714194"
+  ],
+  "team2": [
+   "p-4323388",
+   "p-3905401",
+   "p-59289"
+  ],
+  "ts": 1795986664000,
+  "winner": 1
+ },
+ "aoe-524523470": {
+  "aoeMatchId": 524523470,
+  "civs": {
+   "p-18749773": "Portuguese",
+   "p-2443606": "Bohemians",
+   "p-2569133": "Dravidians",
+   "p-2589122": "Lithuanians",
+   "p-4279580": "Chinese",
+   "p-5447824": "Slavs"
+  },
+  "date": "2026-11-29",
+  "durationSec": 1833,
+  "lobby": "clan wars 7",
+  "map": "CW7 Fortress (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-5447824",
+   "p-2443606",
+   "p-2569133"
+  ],
+  "team2": [
+   "p-18749773",
+   "p-2589122",
+   "p-4279580"
+  ],
+  "ts": 1795987170000,
+  "winner": 1
  }
 }
