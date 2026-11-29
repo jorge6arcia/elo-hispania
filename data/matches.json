@@ -7140,5 +7140,61 @@
   ],
   "ts": 1795987170000,
   "winner": 1
+ },
+ "aoe-524526933": {
+  "aoeMatchId": 524526933,
+  "civs": {
+   "p-13714194": "Britons",
+   "p-17170708": "Hindustanis",
+   "p-305399": "Japanese",
+   "p-3905401": "Saracens",
+   "p-4323388": "Portuguese",
+   "p-59289": "Burgundians"
+  },
+  "date": "2026-11-29",
+  "durationSec": 1700,
+  "lobby": "CW7 Hilariano vs Uxmal",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-13714194",
+   "p-17170708",
+   "p-305399"
+  ],
+  "team2": [
+   "p-4323388",
+   "p-3905401",
+   "p-59289"
+  ],
+  "ts": 1795988036000,
+  "winner": 1
+ },
+ "aoe-524531697": {
+  "aoeMatchId": 524531697,
+  "civs": {
+   "p-18749773": "Koreans",
+   "p-2548076": "Armenians",
+   "p-2569133": "Aztecs",
+   "p-2589122": "Khitans",
+   "p-4279580": "Romans",
+   "p-5447824": "Mongols"
+  },
+  "date": "2026-11-29",
+  "durationSec": 828,
+  "lobby": "clan wars 7",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-2548076",
+   "p-5447824",
+   "p-2569133"
+  ],
+  "team2": [
+   "p-4279580",
+   "p-18749773",
+   "p-2589122"
+  ],
+  "ts": 1795989883000,
+  "winner": 2
  }
 }
