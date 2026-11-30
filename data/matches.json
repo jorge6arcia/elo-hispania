@@ -7392,5 +7392,61 @@
   ],
   "ts": 1796074845000,
   "winner": 2
+ },
+ "aoe-524734771": {
+  "aoeMatchId": 524734771,
+  "civs": {
+   "p-2599637": "Ethiopians",
+   "p-263513": "Georgians",
+   "p-4063407": "Muisca",
+   "p-6046048": "Mongols",
+   "p-8179071": "Persians",
+   "p-903143": "Tupi"
+  },
+  "date": "2026-11-30",
+  "durationSec": 1422,
+  "lobby": "CW7 DKlentando el bingo vs emputrs",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-8179071",
+   "p-2599637",
+   "p-903143"
+  ],
+  "team2": [
+   "p-263513",
+   "p-6046048",
+   "p-4063407"
+  ],
+  "ts": 1796077108000,
+  "winner": 1
+ },
+ "aoe-524740601": {
+  "aoeMatchId": 524740601,
+  "civs": {
+   "p-2599637": "Franks",
+   "p-263513": "Burgundians",
+   "p-4063407": "Inca",
+   "p-6046048": "Dravidians",
+   "p-8179071": "Mapuche",
+   "p-903143": "Malay"
+  },
+  "date": "2026-11-30",
+  "durationSec": 2295,
+  "lobby": "CW7 DKlentando el bingo vs emputrs",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-8179071",
+   "p-903143",
+   "p-2599637"
+  ],
+  "team2": [
+   "p-6046048",
+   "p-4063407",
+   "p-263513"
+  ],
+  "ts": 1796078829000,
+  "winner": 1
  }
 }
