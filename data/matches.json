@@ -7224,5 +7224,61 @@
   ],
   "ts": 1795991276000,
   "winner": 2
+ },
+ "aoe-524690627": {
+  "aoeMatchId": 524690627,
+  "civs": {
+   "p-11836559": "Ethiopians",
+   "p-1554380": "Maya",
+   "p-18060565": "Malay",
+   "p-260973": "Slavs",
+   "p-279036": "Britons",
+   "p-96571": "Khmer"
+  },
+  "date": "2026-11-30",
+  "durationSec": 1206,
+  "lobby": "CW7 R1 vs DK",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-279036",
+   "p-1554380",
+   "p-260973"
+  ],
+  "team2": [
+   "p-96571",
+   "p-11836559",
+   "p-18060565"
+  ],
+  "ts": 1796063388000,
+  "winner": 1
+ },
+ "aoe-524695789": {
+  "aoeMatchId": 524695789,
+  "civs": {
+   "p-18060565": "Wu",
+   "p-260973": "Magyars",
+   "p-279036": "Muisca",
+   "p-340055": "Tupi",
+   "p-429847": "Franks",
+   "p-96571": "Teutons"
+  },
+  "date": "2026-11-30",
+  "durationSec": 1334,
+  "lobby": "CW7 R1 vs DK",
+  "map": "CW7 Socotra (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-260973",
+   "p-340055",
+   "p-279036"
+  ],
+  "team2": [
+   "p-96571",
+   "p-18060565",
+   "p-429847"
+  ],
+  "ts": 1796065240000,
+  "winner": 1
  }
 }
