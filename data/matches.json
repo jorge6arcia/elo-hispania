@@ -7336,5 +7336,61 @@
   ],
   "ts": 1796071115000,
   "winner": 1
+ },
+ "aoe-524720472": {
+  "aoeMatchId": 524720472,
+  "civs": {
+   "p-254537": "Bengalis",
+   "p-263513": "Huns",
+   "p-4063407": "Byzantines",
+   "p-6046048": "Varangians",
+   "p-8179071": "Spanish",
+   "p-903143": "Malians"
+  },
+  "date": "2026-11-30",
+  "durationSec": 1998,
+  "lobby": "CW7 DKlentando el bingo vs emputrs",
+  "map": "CW7 Nomad (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-8179071",
+   "p-254537",
+   "p-903143"
+  ],
+  "team2": [
+   "p-263513",
+   "p-4063407",
+   "p-6046048"
+  ],
+  "ts": 1796072403000,
+  "winner": 2
+ },
+ "aoe-524728201": {
+  "aoeMatchId": 524728201,
+  "civs": {
+   "p-254537": "Vikings",
+   "p-263513": "Persians",
+   "p-4063407": "Maya",
+   "p-6046048": "Portuguese",
+   "p-8179071": "Khmer",
+   "p-903143": "Bohemians"
+  },
+  "date": "2026-11-30",
+  "durationSec": 1637,
+  "lobby": "CW7 DKlentando el bingo vs emputrs",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-254537",
+   "p-903143",
+   "p-8179071"
+  ],
+  "team2": [
+   "p-263513",
+   "p-6046048",
+   "p-4063407"
+  ],
+  "ts": 1796074845000,
+  "winner": 2
  }
 }
