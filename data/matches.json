@@ -7280,5 +7280,33 @@
   ],
   "ts": 1796065240000,
   "winner": 1
+ },
+ "aoe-524702260": {
+  "aoeMatchId": 524702260,
+  "civs": {
+   "p-11836559": "Byzantines",
+   "p-1554380": "Shu",
+   "p-18060565": "Japanese",
+   "p-279036": "Vikings",
+   "p-3126202": "Georgians",
+   "p-429847": "Malians"
+  },
+  "date": "2026-11-30",
+  "durationSec": 1260,
+  "lobby": "CW7 R1 vs DK",
+  "map": "CW7 Crescent (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-429847",
+   "p-18060565",
+   "p-11836559"
+  ],
+  "team2": [
+   "p-3126202",
+   "p-1554380",
+   "p-279036"
+  ],
+  "ts": 1796067282000,
+  "winner": 2
  }
 }
