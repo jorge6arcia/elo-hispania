@@ -7308,5 +7308,33 @@
   ],
   "ts": 1796067282000,
   "winner": 2
+ },
+ "aoe-524716003": {
+  "aoeMatchId": 524716003,
+  "civs": {
+   "p-254537": "Koreans",
+   "p-263513": "Japanese",
+   "p-3140712": "Slavs",
+   "p-6046048": "Wu",
+   "p-8179071": "Jurchens",
+   "p-903143": "Armenians"
+  },
+  "date": "2026-11-30",
+  "durationSec": 929,
+  "lobby": "DKlentando el bingo vs emputrs",
+  "map": "CW7 Socotra (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-8179071",
+   "p-254537",
+   "p-903143"
+  ],
+  "team2": [
+   "p-263513",
+   "p-3140712",
+   "p-6046048"
+  ],
+  "ts": 1796071115000,
+  "winner": 1
  }
 }
