@@ -222,6 +222,28 @@ details.dr-more textarea{width:100%;min-height:150px;font:500 .85rem/1.4 ui-mono
 .dr-opt.rec{border-color:var(--gold);background:var(--gold-soft);font-weight:700}
 .dr-opt.rec img{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .dr-opt.busy{opacity:.5;pointer-events:none}
+.dr-codes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:640px){.dr-codes{grid-template-columns:minmax(0,1fr)}}
+.dr-codes label{margin-bottom:4px}
+/* Mapas de la serie encima del pickeo de civis */
+.dr-series{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.dr-mcard{border:1px solid var(--line);border-radius:8px;background:var(--sunk);padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dr-mcard.full{border-color:var(--win)}
+.dr-mcard .top{display:flex;align-items:center;gap:8px;min-width:0}
+.dr-mcard img,.dr-mcard .ph{width:46px;height:46px;flex:none;border-radius:6px;object-fit:cover;background:var(--surface)}
+.dr-mcard .nm{font:700 .95rem/1.15 var(--cond);letter-spacing:.03em;text-transform:uppercase;overflow-wrap:anywhere}
+.dr-mcard .ct{font:600 .75rem var(--cond);letter-spacing:.05em;color:var(--muted)}
+.dr-mcard.full .ct{color:var(--win)}
+.dr-mcard .rec{font:700 .9rem var(--cond);color:var(--gold)}
+.dr-civbtn{appearance:none;font:600 .8rem var(--body);border:1px solid var(--win);background:var(--win-soft);color:var(--win);border-radius:999px;padding:2px 9px;cursor:pointer}
+.dr-civbtn:hover{border-color:var(--fg)}
+.dr-choose{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:8px;border:1px solid var(--gold);background:var(--gold-soft)}
+.dr-choose .grow{flex:1;min-width:180px}
+.dr-chip[draggable="true"]{cursor:grab;user-select:none}
+.dr-chip.off{opacity:.45;text-decoration:line-through}
+.dr-chip.drag{outline:2px dashed var(--gold)}
+.dr-chip .mv{appearance:none;border:0;background:none;color:inherit;padding:0 2px;font:700 .85rem var(--body);cursor:pointer;opacity:.6}
+.dr-chip .mv:hover{opacity:1}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:.9rem;z-index:20}
 .how{font-size:.9rem;color:var(--muted)}
 .how p{margin:0 0 8px;max-width:62ch}
@@ -347,10 +369,15 @@ code{font-family:var(--cond);font-size:1rem;color:var(--fg)}
       <h2 id="drTitle">Draft</h2>
       <span id="drCivLink" class="row" style="gap:8px"></span>
     </div>
-    <div class="dr-in">
-      <input id="drCivCode" placeholder="Código o link del draft (mapas o civis)" aria-label="Código o link del draft" autocomplete="off">
-      <button class="primary" id="drCivGo">Abrir</button>
+    <div class="dr-codes">
+      <div><label for="drMapIn">1 · Draft de mapas</label><div class="dr-in"><input id="drMapIn" placeholder="Código o link (ej. uqPaF)" autocomplete="off"><button class="primary" data-act="setMap">Abrir</button></div></div>
+      <div><label for="drCivCode">2 · Draft de civis</label><div class="dr-in"><input id="drCivCode" placeholder="Código o link (ej. UGXBW)" autocomplete="off"><button class="primary" id="drCivGo">Abrir</button></div></div>
     </div>
+    <div class="row between">
+      <div class="seg" role="group" aria-label="Draft en pantalla"><button data-board="map" aria-pressed="false">Mapas</button><button data-board="civ" aria-pressed="false">Civis</button></div>
+      <label for="drSize" style="flex-direction:row;align-items:center;gap:8px">Formato <select id="drSize"><option value="1">1v1</option><option value="2">2v2</option><option value="3">3v3</option><option value="4">4v4</option></select></label>
+    </div>
+    <p id="drCodeNote" class="note" style="margin:0" hidden></p>
     <div id="drBoard"></div>
   </div>
   <div class="grid2" style="margin-top:18px">
@@ -361,8 +388,7 @@ code{font-family:var(--cond);font-size:1rem;color:var(--fg)}
     <div class="stack">
       <div class="panel stack">
         <h2>Preparar</h2>
-        <div id="drLinkBox"></div>
-        <div id="drPrep"></div>
+        <div id="drPrep"><p class="note" style="margin:0">Abre arriba el draft de mapas para preparar tus civis de cada mapa.</p></div>
       </div>
       <div class="panel stack">
         <h3 style="margin:0">Tú</h3>
@@ -907,10 +933,52 @@ function decodeCivs(enc){
 const D = {
   nick: load("nick",""), side: load("side","auto"), unique: load("unique",true), prefs: load("prefs",""),
   linked: load("linked",""), linkedIsDraft: load("linkedIsDraft",false), poolMaps: load("poolMaps",[]), series: load("series",[]),
-  code: load("civCode",""), seat: load("seat",null),
-  sock:null, draft:null, done:false, conn:"", myRole:"SPEC", clock:null, busy:null,
-  mapSock:null, mapDone:false, status:"", editingLink:false
+  code:"", seat: load("seat",null),
+  civ: load("civDraft",""), active: load("active","map"), size: load("size",1), seriesImg: load("mapImgs",{}), asg: load("asg",{}),
+  sock:null, draft:null, done:false, conn:"", myRole:"SPEC", clock:null, busy:null, recs:new Set(), choose:null,
+  mapSock:null, mapDone:false, status:""
 };
+// Antes había un único código para todo: si el último era de civis, se pasa a su sitio.
+(()=>{ const old=load("civCode",""); if(old && !D.civ && old!==D.linked){ D.civ=old; save("civDraft",old); } })();
+const activeCode = () => D.active==="civ" ? D.civ : D.linked;
+function mapImgs(preset){
+  const out={}, add=o=>{ if(o&&o.id&&optionKind(o)==="map"&&!HIDDEN_IDS.includes(o.id)) out[o.name||o.id]=optImg(o,o.id); };
+  (preset.pools||[]).forEach(p=>(p.draftOptions||[]).forEach(add)); (preset.draftOptions||[]).forEach(add);
+  return out;
+}
+function saveImgs(preset){ const m=mapImgs(preset||{}); if(Object.keys(m).length && JSON.stringify(m)!==JSON.stringify(D.seriesImg)){ D.seriesImg=m; save("mapImgs",m); } }
+
+/* ---------- A qué mapa va cada civi que pickeas ---------- */
+const asgMap = () => D.asg[D.civ] || {};
+function setAsg(civ, map){ const m={...asgMap()}; if(map) m[civ]=map; else delete m[civ]; D.asg={...D.asg, [D.civ]:m}; save("asg",D.asg); }
+// Reparte tus picks entre los mapas: primero lo que elegiste tú; el resto, al primer mapa con hueco donde la tengas en la lista.
+function assignment(maps, mine, p){
+  const res={}; maps.forEach(m=>res[m]=[]);
+  const stored=asgMap(), size=D.size, rest=[];
+  mine.forEach(c=>{ const m=stored[c]; if(m && res[m]) res[m].push(c); else rest.push(c); });
+  rest.forEach(c=>{
+    const free=maps.filter(m=>res[m].length<size);
+    const m=free.find(x=>listFor(p,x).civs.includes(c)) || free[0] || maps[0];
+    res[m].push(c);
+  });
+  return res;
+}
+// Para cada mapa: tus civis, si está completo y la primera civi de tu lista que puedes pickear ahora.
+function seriesPlan(d, a){
+  const maps=seriesFor(d,a); if(!maps.length || !a.kinds.has("civ")) return null;
+  const p=parsePrefs(D.prefs), me=whoAmI(d).side, st=sideState(a,"civ",me);
+  const mine=st.picks[me].filter(c=>isCiv(c));
+  const mineT=(x)=>(x.executingPlayer||x.player)===me && x.action==="PICK" && x.kind==="civ";
+  const t=a.next.find(mineT) || a.turns.map((x,i)=>({...x,kind:a.kindOfTurn(x),index:i})).find((x,i)=>!a.used[i] && mineT(x));
+  const allowed = t && !finished(a) ? new Set(allowedFor(a,t,optionIndex(a))) : new Set();
+  const asg=assignment(maps, mine, p);
+  const rows=maps.map(m=>{
+    const civs=asg[m]||[], full=civs.length>=D.size;
+    const rec = full ? null : (listFor(p,m).civs.find(c=>allowed.has(c) && !mine.includes(c)) || null);
+    return {m, img:D.seriesImg[m]||"", civs, full, rec};
+  });
+  return {rows, mine, me, p};
+}
 
 /* ---------- Lectura de drafts de aoe2cm ---------- */
 function parseCode(text){
@@ -964,7 +1032,7 @@ function analyse(d){
     if(!turns[i].parallel) break;
   }
   const kinds=new Set(turns.filter(t=>t.player!=="NONE"||choosing(t)).map(t=>kindOf(t.poolId)));
-  return {turns, used, actions, next, kinds, optsFor};
+  return {turns, used, actions, next, kinds, optsFor, kindOfTurn:t=>kindOf(t.poolId)};
 }
 // Qué puede elegir cada capitán: copia de las reglas de aoe2cm (ValidCivs).
 function validSets(a, allIds){
@@ -1160,16 +1228,28 @@ function renderBoard(){
   const dot = D.conn==="en directo" ? `<span class="dr-dot on"></span>` : `<span class="dr-dot"></span>`;
   linkEl.innerHTML = D.code ? `<span class="note">${dot}${esc(D.conn)}</span><a class="btnlink" href="${CM}/draft/${encodeURIComponent(D.code)}" target="_blank" rel="noopener">aoe2cm ↗</a>` : "";
   $("#drTitle").textContent = D.draft?.preset?.name || "Draft";
-  if(!D.code){ box.innerHTML=`<div class="empty"><strong>Haz el draft desde aquí</strong>Pega el código o link del draft que te pase el organizador (de mapas o de civis). Entrarás como capitán y harás los bans y picks en esta página.</div>`; return; }
+  document.querySelectorAll("[data-board]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.board===D.active?"true":"false"));
+  if(!D.code){
+    box.innerHTML = D.active==="civ"
+      ? `<div class="empty"><strong>Draft de civis</strong>Pega arriba el código del draft de civis que te pase el organizador.</div>`
+      : `<div class="empty"><strong>Haz el draft desde aquí</strong>Pega arriba el código del draft de mapas y, cuando termine, el del draft de civis. Entrarás como capitán y harás los bans y picks en esta página.</div>`;
+    return;
+  }
   const d=D.draft;
   if(!d){ box.innerHTML=`<p class="note">${D.conn==="no existe"?"No encuentro ese draft en aoe2cm. Revisa el código.":"Conectando con aoe2cm…"}</p>`; return; }
   const a=analyse(d);
   if(!a.kinds.has("civ") && !a.kinds.has("map")){ box.innerHTML=`<p class="note">Este draft no es de Age of Empires II.</p>`; return; }
+  if(D.active==="civ" && !a.kinds.has("civ")){ box.innerHTML=`<p class="note">Este código es de un draft de <b>mapas</b>. Ponlo en «1 · Draft de mapas» y aquí el del draft de civis.</p>`; return; }
+  if(D.active==="map" && !a.kinds.has("map")){ box.innerHTML=`<p class="note">Este código es de un draft de <b>civis</b>. Ponlo en «2 · Draft de civis» y aquí el del draft de mapas.</p>`; return; }
   const idx=optionIndex(a), fin=finished(a), turn=myTurn(a,d);
+  const plan = D.active==="civ" ? seriesPlan(d,a) : null;
   let h="";
 
   // Puesto: espectador, capitán, listo
-  if(fin) h+=`<div class="dr-status"><span>Draft terminado.</span></div>`;
+  if(fin){
+    const next = D.active==="map" ? (D.civ ? `<button class="primary" data-board="civ">Ir al draft de civis</button>` : `<span class="note">Ahora pega arriba el código del draft de civis.</span>`) : "";
+    h+=`<div class="dr-status"><span>Draft terminado.</span>${next}</div>`;
+  }
   else if(!isPlayer()){
     const btn=(P,label)=>{ const taken=P==="HOST"?d.hostConnected:d.guestConnected, name=P==="HOST"?d.nameHost:d.nameGuest;
       const mineByNick=D.nick && norm(name)===norm(D.nick);
@@ -1187,26 +1267,40 @@ function renderBoard(){
   if(!fin && started(d)){
     const nxt=a.next[0];
     const clock = D.clock&&D.clock.display&&D.clock.value>=0 ? `<span class="dr-clock ${D.clock.value<=10?"low":""}" aria-label="Segundos restantes">${D.clock.value}</span>` : "";
+    D.recs = new Set();
     if(turn){
-      const allowed=allowedFor(a, turn, idx);
-      let rec=null;
-      if(turn.action==="PICK" && turn.kind==="civ") rec=recommend(seriesFor(d,a), sideState(a,"civ",D.myRole).picks[D.myRole], allowed);
-      h+=`<div class="dr-status mine"><span><b>Te toca ${VERB[turn.action]||turn.action.toLowerCase()} ${turn.kind==="map"?"un mapa":"una civi"}</b>${turn.hidden?" (oculto)":""}${turn.exclusivity==="GLOBAL"&&turn.action!=="SNIPE"?" · global":""}${rec?`<br><span class="note">Te recomiendo</span> <span class="rec">★ ${esc(civLabel(rec.c))}</span>${rec.forMap?` <span class="note">para ${esc(rec.forMap)}</span>`:""}`:""}</span>${clock}</div>`;
-      D.rec=rec;
+      let recTxt="";
+      if(turn.action==="PICK" && turn.kind==="civ" && plan){
+        const rs=plan.rows.filter(r=>r.rec);
+        rs.forEach(r=>D.recs.add(r.rec));
+        if(rs.length) recTxt=`<br><span class="note">Te recomiendo</span> ${rs.map(r=>`<span class="rec">★ ${esc(civLabel(r.rec))}</span> <span class="note">para ${esc(r.m)}</span>`).join(" · ")}`;
+      }
+      h+=`<div class="dr-status mine"><span><b>Te toca ${VERB[turn.action]||turn.action.toLowerCase()} ${turn.kind==="map"?"un mapa":"una civi"}</b>${turn.hidden?" (oculto)":""}${turn.exclusivity==="GLOBAL"&&turn.action!=="SNIPE"?" · global":""}${recTxt}</span>${clock}</div>`;
     } else if(nxt && nxt.kind==="admin"){
       h+=`<div class="dr-status"><span>${nxt.action==="PAUSE"?"Pausa: los dos capitanes tienen que pulsar «Listo» para seguir.":"Revelando…"}</span>${clock}</div>`;
-      D.rec=null;
     } else if(nxt){
       const P=nxt.executingPlayer||nxt.player, name=P==="HOST"?d.nameHost:P==="GUEST"?d.nameGuest:"Admin";
       h+=`<div class="dr-status"><span>Turno de <b>${esc(name||"—")}</b>: ${esc((ACT_ES[nxt.action]||nxt.action).toLowerCase())} de ${nxt.kind==="map"?"mapa":"civi"}${nxt.hidden?" (oculto)":""}</span>${clock}</div>`;
-      D.rec=null;
     }
+  } else D.recs = new Set();
+
+  // ¿Para qué mapa es la civi que acabas de pickear?
+  if(D.choose && plan && plan.mine.includes(D.choose.civ)){
+    const cur=asgMap()[D.choose.civ];
+    h+=`<div class="dr-choose"><span class="grow">¿Para qué mapa es <b>${esc(civLabel(D.choose.civ))}</b>?</span>${D.choose.maps.map(m=>`<button class="${m===cur?"primary":""}" data-asg="${esc(m)}">${esc(m)}</button>`).join("")}</div>`;
   }
 
   h+=timeline(a);
   h+=sideBoxes(a,d,idx);
+  if(plan) h+=seriesCards(plan);
   if(!fin) h+=optionsGrid(a,d,idx,turn);
   box.innerHTML=h;
+}
+function seriesCards(plan){
+  return `<div><div class="row between" style="margin-bottom:6px"><h3 style="margin:0">Mapas de la serie</h3><span class="note">${D.size}v${D.size}: hasta ${D.size} civi${D.size>1?"s":""} por mapa · pulsa una civi tuya para cambiarla de mapa</span></div><div class="dr-series">${plan.rows.map(r=>
+    `<div class="dr-mcard ${r.full?"full":""}"><div class="top">${r.img?`<img src="${esc(r.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;ph&quot;></span>'">`:`<span class="ph"></span>`}<div><div class="nm">${esc(r.m)}</div><div class="ct">${r.civs.length}/${D.size}${r.full?" · completo":""}</div></div></div>`+
+    (r.civs.length?`<div class="dr-chips">${r.civs.map(c=>`<button type="button" class="dr-civbtn" data-move="${esc(c)}">${esc(civLabel(c))}</button>`).join("")}</div>`:"")+
+    (r.rec?`<div class="rec">★ ${esc(civLabel(r.rec))}</div>`:"")+`</div>`).join("")}</div></div>`;
 }
 function allowedFor(a, t, idx){
   const pool=a.optsFor(t.poolId).map(o=>o.id), V=validSets(a, Object.keys(idx))[t.player]||validSets(a,Object.keys(idx)).NONE;
@@ -1227,9 +1321,9 @@ function optionsGrid(a, d, idx, turn){
   const title = turn ? `Elige qué ${VERB[act]||act.toLowerCase()}` : (started(d)?"Opciones de este turno":"Opciones del draft");
   const items = sorted.map(id=>{
     const o=idx[id], img=optImg(o,id), lab=optLabel(o,id), ok=allowed.has(id);
-    const cls=[turn?"":"view", D.rec&&turn&&D.rec.c===id?"rec":"", !maps&&mylist.has(id)?"mylist":"", D.busy===id?"busy":""].join(" ");
+    const cls=[turn?"":"view", turn&&D.recs.has(id)?"rec":"", !maps&&mylist.has(id)?"mylist":"", D.busy===id?"busy":""].join(" ");
     const dis = turn ? !ok : !ok;
-    return `<button type="button" class="dr-opt ${cls}" ${dis?"disabled":""} ${turn&&ok?`data-pick="${esc(id)}"`:"tabindex=\"-1\""} title="${esc(lab)}">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;ph&quot;></span>'">`:`<span class="ph"></span>`}<span>${D.rec&&turn&&D.rec.c===id?"★ ":""}${esc(lab)}</span></button>`;
+    return `<button type="button" class="dr-opt ${cls}" ${dis?"disabled":""} ${turn&&ok?`data-pick="${esc(id)}"`:"tabindex=\"-1\""} title="${esc(lab)}">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;ph&quot;></span>'">`:`<span class="ph"></span>`}<span>${turn&&D.recs.has(id)?"★ ":""}${esc(lab)}</span></button>`;
   }).join("");
   return `<div><div class="row between" style="margin-bottom:6px"><h3 style="margin:0">${esc(title)}</h3>${!maps&&mylist.size?`<span class="note">Borde dorado: civis de tus listas</span>`:""}</div><div class="dr-opts ${maps?"maps":""}">${items||`<span class="note">No hay nada que elegir.</span>`}</div></div>`;
 }
@@ -1250,30 +1344,41 @@ function renderLive(){
   }
   const mine=st?st.picks[me]:[], picked=c=>mine.includes(c);
   const gone=c=>st && !picked(c) && (!pool.has(c) || st.blocked.has(c) || st.picks[st.opp].includes(c) || st.picks.NONE.includes(c) || st.lost.has(c));
-  let h=`<div class="tbl"><table class="dr-maps"><tbody>`;
+  const plan = civDraft ? seriesPlan(d,a) : null;
+  const recOf = m => plan ? (plan.rows.find(r=>r.m===m)||{}).rec : null;
+  // Se ve la lista entera (las que ya no puedes coger, tachadas) para poder reordenarla en pleno draft.
+  let h=`<p class="note" style="margin:0">Arrastra las civis, o usa ‹ ›, para cambiar tu orden de preferencia en cualquier momento.</p><div class="tbl"><table class="dr-maps"><tbody>`;
   maps.forEach(m=>{
-    const civs=listFor(p,m).civs.filter(c=>!gone(c));
-    const cells=civs.map(c=>picked(c)?chip("✓ "+civLabel(c),"mine"):(D.rec&&D.rec.c===c?chip("★ "+civLabel(c),"rec"):chip(civLabel(c)))).join("");
-    h+=`<tr><td class="m">${esc(m)}</td><td>${cells?`<div class="dr-chips">${cells}</div>`:`<span class="note">${listFor(p,m).civs.length?"No te queda ninguna civi de tu lista":"Sin lista: añádela en «Preparar»"}</span>`}</td></tr>`;
+    const civs=listFor(p,m).civs, rec=recOf(m);
+    const cells=civs.map((c,i)=>{
+      const cls=picked(c)?"mine":(rec===c?"rec":(gone(c)?"off":""));
+      const txt=(picked(c)?"✓ ":rec===c?"★ ":"")+civLabel(c);
+      return `<span class="dr-chip ${cls}" draggable="true" data-civ="${esc(c)}" data-map="${esc(m)}">${i>0?`<button type="button" class="mv" data-mv="-1" aria-label="Subir ${esc(civLabel(c))}">‹</button>`:""}${esc(txt)}${i<civs.length-1?`<button type="button" class="mv" data-mv="1" aria-label="Bajar ${esc(civLabel(c))}">›</button>`:""}</span>`;
+    }).join("");
+    h+=`<tr><td class="m">${esc(m)}</td><td>${cells?`<div class="dr-chips">${cells}</div>`:`<span class="note">Sin lista: añádela en «Preparar»</span>`}</td></tr>`;
   });
   box.innerHTML=h+`</tbody></table></div>`;
 }
+// Mueve una civi dentro de la lista de un mapa y la guarda.
+function moveCiv(map, civ, toIndex){
+  const p=parsePrefs(D.prefs), list=[...listFor(p,map).civs], from=list.indexOf(civ);
+  if(from<0) return;
+  list.splice(from,1); list.splice(Math.max(0,Math.min(list.length,toIndex)),0,civ);
+  setLine(map, list.map(civLabel).join(", "));
+  renderPrep(); renderBoard(); renderLive(); syncText();
+}
 
-/* ---------- Preparar ---------- */
+/* ---------- Avisos de los códigos ---------- */
 function renderLinkBox(){
-  const box=$("#drLinkBox");
-  if(D.linked && !D.editingLink){
-    box.innerHTML=`<div class="row between"><span class="note">Draft de mapas: <b style="color:var(--fg)">${esc(D.linked)}</b>${D.linkedIsDraft&&!D.mapDone&&D.mapSock?` <span class="dr-dot on" style="margin-left:6px"></span>en directo`:""}</span><span class="row" style="gap:8px">${D.linkedIsDraft&&D.linked!==D.code?`<button data-act="openLinked">Abrir</button>`:""}<button data-act="changeLink">Cambiar</button></span></div>`+
-      (D.status?`<p class="note" style="margin:6px 0 0">${esc(D.status)}</p>`:"");
-  } else {
-    box.innerHTML=`<label for="drMapCode">Draft de mapas</label><div class="dr-in" style="margin-top:4px"><input id="drMapCode" placeholder="Código o link (ej. IpRWB)" autocomplete="off"><button class="primary" data-act="loadMaps">Cargar</button></div>`+
-      (D.status?`<p class="note" style="margin:6px 0 0">${esc(D.status)}</p>`:`<p class="note" style="margin:6px 0 0">Si haces el draft de mapas desde esta página, se guarda solo.</p>`);
-  }
+  const el=$("#drCodeNote");
+  el.hidden=!D.status; el.textContent=D.status||"";
+  if(document.activeElement!==$("#drMapIn")) $("#drMapIn").value=D.linked||"";
+  if(document.activeElement!==$("#drCivCode")) $("#drCivCode").value=D.civ||"";
 }
 function renderPrep(){
   const box=$("#drPrep"), raw=rawLines();
   const maps=D.series.length?D.series:D.poolMaps;
-  if(!maps.length){ box.innerHTML=""; return; }
+  if(!maps.length){ box.innerHTML=`<p class="note" style="margin:0">Abre arriba el draft de mapas para preparar tus civis de cada mapa.</p>`; return; }
   let h=`<h3 style="margin:0 0 4px">${D.series.length?"Tus civis para los mapas de la serie":"Tus civis por mapa"}</h3><table class="dr-prep"><tbody>`;
   maps.forEach(m=>{ const v=raw[norm(m)]||""; h+=`<tr><td class="m">${esc(m)}</td><td><input data-map="${esc(m)}" value="${esc(v)}" placeholder="Francos, Mongoles…" aria-label="Civis para ${esc(m)}"><div class="chk">${checkLine(v)}</div></td></tr>`; });
   box.innerHTML=h+`</tbody></table>`;
@@ -1288,7 +1393,8 @@ function setSeries(list){
 }
 function linkMaps(code, d){
   const pool=poolMapNames(d.preset||{});
-  if(D.linked!==code){ D.linked=code; save("linked",code); D.linkedIsDraft=true; save("linkedIsDraft",true); D.status=""; }
+  saveImgs(d.preset);
+  if(D.active==="map" && D.linked!==code){ D.linked=code; save("linked",code); D.linkedIsDraft=true; save("linkedIsDraft",true); D.status=""; }
   if(pool.length && JSON.stringify(pool)!==JSON.stringify(D.poolMaps)){ D.poolMaps=pool; save("poolMaps",pool); }
   const pm=playedMaps(d);
   if(setSeries(pm)) D.status=`Mapas de la serie: ${pm.join(", ")}.`;
@@ -1300,8 +1406,8 @@ function connectLinked(){
   let cur=null;
   const s=io(CM,{query:{draftId:D.linked}, transports:["websocket"], reconnection:true});
   D.mapSock=s;
-  const upd=()=>{ if(!cur) return; const pool=poolMapNames(cur.preset||{}); if(pool.length && JSON.stringify(pool)!==JSON.stringify(D.poolMaps)){ D.poolMaps=pool; save("poolMaps",pool); }
-    if(setSeries(playedMaps(cur))){ D.status=`Mapas de la serie: ${D.series.join(", ")}.`; renderPrep(); renderLive(); } renderLinkBox(); };
+  const upd=()=>{ if(!cur) return; saveImgs(cur.preset); const pool=poolMapNames(cur.preset||{}); if(pool.length && JSON.stringify(pool)!==JSON.stringify(D.poolMaps)){ D.poolMaps=pool; save("poolMaps",pool); }
+    if(setSeries(playedMaps(cur))){ D.status=`Mapas de la serie: ${D.series.join(", ")}.`; renderPrep(); renderLive(); renderBoard(); } renderLinkBox(); };
   s.on("draft_state", d=>{ cur=d; upd(); });
   s.on("replay", d=>{ cur=d; D.mapDone=true; try{ s.disconnect(); }catch(e){} D.mapSock=null; upd(); });
   s.on("playerEvent", ev=>{ if(cur){ cur.events=[...(cur.events||[]), ev]; upd(); } });
@@ -1315,14 +1421,14 @@ async function loadMaps(text){
   if(c.type!=="draft"){ try{ const r=await fetch(`${CM}/api/preset/${encodeURIComponent(c.id)}`); if(r.ok) preset=await r.json(); }catch(e){ /* se prueba como draft */ } }
   if(!preset && c.type!=="preset"){ try{ full=await draftOnce(c.id); preset=full&&full.preset; }catch(e){ /* no existe */ } }
   if(!preset){ D.status=`No encuentro «${c.id}» en aoe2cm.`; renderLinkBox(); return; }
-  const pool=poolMapNames(preset);
+  const pool=poolMapNames(preset); saveImgs(preset);
   if(!pool.length){ D.status=`«${c.id}» no tiene mapas de AoE2. ¿Es el draft de civis?`; renderLinkBox(); return; }
   D.linked=c.id; save("linked",c.id); D.linkedIsDraft=!!full; save("linkedIsDraft",!!full);
   D.poolMaps=pool; save("poolMaps",pool);
   const pm=full?playedMaps(full):[];
   D.series=pm; save("series",pm);
   D.status = pm.length ? `Mapas de la serie: ${pm.join(", ")}.` : (full?"Aún no hay mapas elegidos: se cogerán solos cuando se elijan.":`${pool.length} mapas del preset.`);
-  D.editingLink=false; renderAll(); connectLinked();
+  renderAll(); connectLinked(); return true;
 }
 
 /* ---------- Conexión con el draft (espectador o capitán) ---------- */
@@ -1331,15 +1437,14 @@ function afterState(){
   if(d){
     const a=analyse(d);
     // Los mapas se guardan solos si haces el draft de mapas aquí como capitán (o si el draft trae mapas y civis).
-    if(a.kinds.has("map") && (isPlayer() || a.kinds.has("civ") || (D.seat&&D.seat.code===D.code))) linkMaps(D.code, d);
+    if(a.kinds.has("map") && (D.active==="map" || a.kinds.has("civ"))) linkMaps(D.code, d);
   }
   renderAll();
 }
 function openDraft(code){
   if(D.sock){ try{ D.sock.disconnect(); }catch(e){} D.sock=null; }
-  D.code=code||""; save("civCode",D.code); D.draft=null; D.done=false; D.myRole="SPEC"; D.clock=null; D.rec=null; D.busy=null;
+  D.code=code||""; D.draft=null; D.done=false; D.myRole="SPEC"; D.clock=null; D.recs=new Set(); D.choose=null; D.busy=null;
   D.conn=code?"conectando…":"";
-  $("#drCivCode").value=code||"";
   if(D.seat && D.seat.code!==D.code){ D.seat=null; save("seat",null); }
   if(code && typeof io==="function"){
     const s=io(CM,{query:{draftId:code}, transports:["websocket"], reconnection:true});
@@ -1358,7 +1463,13 @@ function openDraft(code){
     s.on("player_set_role", m=>{ if(!D.draft||!m) return; if(m.playerType==="HOST"){ D.draft.hostConnected=true; D.draft.nameHost=m.name; } if(m.playerType==="GUEST"){ D.draft.guestConnected=true; D.draft.nameGuest=m.name; } renderAll(); });
     s.on("player_set_name", m=>{ if(!D.draft||!m) return; if(m.playerType==="HOST") D.draft.nameHost=m.name; if(m.playerType==="GUEST") D.draft.nameGuest=m.name; renderBoard(); });
     s.on("player_ready", m=>{ if(!D.draft||!m) return; if(m.playerType==="HOST") D.draft.hostReady=true; if(m.playerType==="GUEST") D.draft.guestReady=true; renderAll(); });
-    s.on("countdown", c=>{ D.clock=c; const el=document.querySelector(".dr-clock"); if(el && c && c.display && c.value>=0){ el.textContent=c.value; el.classList.toggle("low", c.value<=10); } else renderBoard(); });
+    s.on("countdown", c=>{
+      // Solo actualiza el número: redibujar el tablero cada segundo hacía que se perdieran los clics en los mapas
+      const show = !!(c && c.display && c.value>=0), was = !!(D.clock && D.clock.display && D.clock.value>=0);
+      D.clock=c; const el=document.querySelector(".dr-clock");
+      if(show && el){ el.textContent=c.value; el.classList.toggle("low", c.value<=10); }
+      else if(show!==was) renderBoard();
+    });
     s.on("message", m=>{ const t=String(m); if(!D.draft && /not exist/i.test(t)){ D.conn="no existe"; renderBoard(); } else toast("aoe2cm: "+t); });
     s.on("connect_error", ()=>{ if(!D.draft){ D.conn="sin conexión"; renderBoard(); } });
   } else if(code) D.conn="sin conexión";
@@ -1394,31 +1505,86 @@ function leave(){ D.seat=null; save("seat",null); openDraft(D.code); }
 function act(id){
   const d=D.draft; if(!d) return;
   const a=analyse(d), t=myTurn(a,d); if(!t) return;
+  // Pick de civi: se decide a qué mapa va. Si vale para varios mapas con hueco, se pickea ya y se pregunta para cuál es.
+  let undo=null;
+  if(t.action==="PICK" && t.kind==="civ" && D.active==="civ"){
+    const plan=seriesPlan(d,a);
+    if(plan){
+      const free=plan.rows.filter(r=>!r.full), inList=free.filter(r=>listFor(plan.p,r.m).civs.includes(id));
+      const cands=(inList.length?inList:free).map(r=>r.m);
+      if(cands.length){ setAsg(id, cands[0]); undo=id; D.choose = cands.length>1 ? {civ:id, maps:cands} : null; }
+    }
+  }
   D.busy=id; renderBoard();
   const ev={player:t.player, executingPlayer:D.myRole, actionType:t.action.toLowerCase(), chosenOptionId:id, isRandomlyChosen:false, offset:0};
   D.sock.emit("act", ev, r=>{
-    if(!r || r.status!=="ok"){ D.busy=null; const errs=(r&&r.validationErrors)||[]; toast(errs.map(e=>VLD_ES[e]||e).join(" ")||"aoe2cm no ha aceptado esa elección."); renderBoard(); }
+    if(!r || r.status!=="ok"){ D.busy=null; const errs=(r&&r.validationErrors)||[];
+      if(undo){ setAsg(undo, null); if(D.choose && D.choose.civ===undo) D.choose=null; }
+      console.warn("[draft] aoe2cm rechazó la jugada", {opcion:id, turnoCalculado:t.index, accion:t.action, eventos:(D.draft.events||[]).length, siguienteServidor:D.draft.nextAction, errores:errs});
+      toast(errs.map(e=>VLD_ES[e]||e).join(" ")||"aoe2cm no ha aceptado esa elección."); renderBoard(); }
   });
 }
 
 /* ---------- Eventos ---------- */
+function showBoard(which){
+  D.active=which; save("active",which);
+  const code=activeCode();
+  if(code!==D.code) openDraft(code); else renderAll();
+}
+async function setMapCode(text){
+  const c=parseCode(text);
+  if(!c){ D.status="Pega el código o el link del draft de mapas."; renderLinkBox(); return; }
+  if(c.id===D.civ){ D.status="Ese código ya es el del draft de civis: el de mapas tiene que ser otro."; renderLinkBox(); return; }
+  if(await loadMaps(c.id)) showBoard("map");
+}
+function setCivCode(text){
+  const c=parseCode(text);
+  if(!c){ D.status="Pega el código o el link del draft de civis."; renderLinkBox(); return; }
+  if(c.id===D.linked){ D.status="Ese código ya es el del draft de mapas: el de civis tiene que ser otro."; renderLinkBox(); return; }
+  if(c.id!==D.civ){ D.civ=c.id; save("civDraft",c.id); }
+  D.status=""; showBoard("civ");
+}
 $("#v-draft").addEventListener("click", e=>{
+  const mv=e.target.closest("[data-mv]");
+  if(mv){ const ch=mv.closest("[data-civ]"); const list=listFor(parsePrefs(D.prefs), ch.dataset.map).civs; moveCiv(ch.dataset.map, ch.dataset.civ, list.indexOf(ch.dataset.civ)+Number(mv.dataset.mv)); return; }
   const pk=e.target.closest("[data-pick]"); if(pk){ act(pk.dataset.pick); return; }
   const jn=e.target.closest("[data-join]"); if(jn){ join(jn.dataset.join, false); return; }
+  const bd=e.target.closest("[data-board]"); if(bd){ showBoard(bd.dataset.board); return; }
+  const as=e.target.closest("[data-asg]"); if(as && D.choose){ setAsg(D.choose.civ, as.dataset.asg); D.choose=null; renderBoard(); renderLive(); return; }
+  const mo=e.target.closest("[data-move]");
+  if(mo && D.draft){
+    const plan=seriesPlan(D.draft, analyse(D.draft)); if(!plan) return;
+    const civ=mo.dataset.move, cur=plan.rows.find(r=>r.civs.includes(civ));
+    const maps=plan.rows.filter(r=>r===cur || !r.full).map(r=>r.m);
+    D.choose = D.choose && D.choose.civ===civ ? null : {civ, maps}; renderBoard(); return;
+  }
   const b=e.target.closest("[data-act]"); if(!b) return;
   const a=b.dataset.act;
   if(a==="ready") ready();
   if(a==="leave") leave();
-  if(a==="loadMaps") loadMaps($("#drMapCode").value);
-  if(a==="changeLink"){ D.editingLink=true; D.status=""; renderLinkBox(); $("#drMapCode")?.focus(); }
-  if(a==="openLinked") openDraft(D.linked);
+  if(a==="setMap") setMapCode($("#drMapIn").value);
 });
 $("#v-draft").addEventListener("keydown", e=>{
   if(e.key!=="Enter") return;
-  if(e.target.id==="drMapCode"){ e.preventDefault(); loadMaps(e.target.value); }
-  if(e.target.id==="drCivCode"){ e.preventDefault(); const c=parseCode(e.target.value); openDraft(c?c.id:""); }
+  if(e.target.id==="drMapIn"){ e.preventDefault(); setMapCode(e.target.value); }
+  if(e.target.id==="drCivCode"){ e.preventDefault(); setCivCode(e.target.value); }
 });
-$("#drCivGo").onclick = ()=>{ const c=parseCode($("#drCivCode").value); openDraft(c?c.id:""); };
+$("#drCivGo").onclick = ()=>setCivCode($("#drCivCode").value);
+// Arrastrar civis para cambiar el orden de preferencia (dentro del mismo mapa).
+let dragging=null;
+$("#drLive").addEventListener("dragstart", e=>{ const ch=e.target.closest("[data-civ]"); if(!ch) return; dragging={civ:ch.dataset.civ, map:ch.dataset.map}; ch.classList.add("drag"); try{ e.dataTransfer.effectAllowed="move"; e.dataTransfer.setData("text/plain", dragging.civ); }catch(x){} });
+$("#drLive").addEventListener("dragover", e=>{ const ch=e.target.closest("[data-civ]"); if(dragging && ch && ch.dataset.map===dragging.map) e.preventDefault(); });
+$("#drLive").addEventListener("drop", e=>{
+  const ch=e.target.closest("[data-civ]"); if(!dragging || !ch || ch.dataset.map!==dragging.map) return;
+  e.preventDefault();
+  const list=listFor(parsePrefs(D.prefs), dragging.map).civs, to=list.indexOf(ch.dataset.civ);
+  const r=ch.getBoundingClientRect(), after=e.clientX > r.left + r.width/2, from=list.indexOf(dragging.civ);
+  let idx=to+(after?1:0); if(from<idx) idx--;
+  const d=dragging; dragging=null; moveCiv(d.map, d.civ, idx);
+});
+$("#drLive").addEventListener("dragend", ()=>{ dragging=null; document.querySelectorAll(".dr-chip.drag").forEach(x=>x.classList.remove("drag")); });
+$("#drSize").value=String(D.size);
+$("#drSize").onchange = e=>{ D.size=Number(e.target.value)||1; save("size",D.size); renderAll(); };
 let tmr=null;
 $("#drPrep").addEventListener("input", e=>{
   const m=e.target.dataset.map; if(!m) return;
@@ -1443,15 +1609,15 @@ setTimeout(fillNicks,3000); setTimeout(fillNicks,10000);
 function fromHash(){
   const [base, q]=location.hash.slice(1).split("?"); if(base!=="draft" || !q) return;
   const ps=new URLSearchParams(q), m=parseCode(ps.get("mapas")), c=parseCode(ps.get("d")||ps.get("civis"));
-  if(m && m.id!==D.linked) loadMaps(m.id);
-  if(c && c.id!==D.code) openDraft(c.id);
+  if(m && m.id!==D.linked) loadMaps(m.id).then(ok=>{ if(ok && !c) showBoard("map"); });
+  if(c && c.id!==D.civ) setCivCode(c.id);
   // El enlace ya se ha usado: se limpia para que recargar no vuelva a abrir el draft del enlace.
   try{ history.replaceState(null, "", location.pathname + location.search + "#draft"); }catch(e){}
 }
 addEventListener("hashchange", fromHash);
 
 renderAll();
-if(D.code) openDraft(D.code); else connectLinked();
+if(activeCode()) openDraft(activeCode()); else connectLinked();
 fromHash();
 })();
 </script>
