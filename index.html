@@ -244,6 +244,7 @@ details.dr-more textarea{width:100%;min-height:150px;font:500 .85rem/1.4 ui-mono
 .dr-mcard.none .ph{display:grid;place-items:center;font:700 1.2rem var(--cond);color:var(--muted)}
 .dr-mcard.none .dr-civbtn{border-color:var(--muted);background:var(--surface);color:var(--fg)}
 .dr-mcard.dropok{border-color:var(--gold);background:var(--gold-soft)}
+#drLive tr.dropok td{background:var(--gold-soft)}
 .dr-choose{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:8px;border:1px solid var(--gold);background:var(--gold-soft)}
 .dr-choose .grow{flex:1;min-width:180px}
 .dr-chip[draggable="true"]{cursor:grab;user-select:none}
@@ -1362,7 +1363,7 @@ function renderLive(){
   const plan = civDraft ? seriesPlan(d,a) : null;
   const recOf = m => plan ? (plan.rows.find(r=>r.m===m)||{}).rec : null;
   // Se ve la lista entera (las que ya no puedes coger, tachadas) para poder reordenarla en pleno draft.
-  let h=`<p class="note" style="margin:0">Arrastra las civis, o usa ‹ ›, para cambiar tu orden de preferencia en cualquier momento.</p><div class="tbl"><table class="dr-maps"><tbody>`;
+  let h=`<p class="note" style="margin:0">Arrastra las civis para cambiar el orden o pasarlas a otro mapa (también las ✓ que ya has pickeado). Con ‹ › cambias el orden.</p><div class="tbl"><table class="dr-maps"><tbody>`;
   maps.forEach(m=>{
     const civs=listFor(p,m).civs, rec=recOf(m);
     const cells=civs.map((c,i)=>{
@@ -1370,9 +1371,23 @@ function renderLive(){
       const txt=(picked(c)?"✓ ":rec===c?"★ ":"")+civLabel(c);
       return `<span class="dr-chip ${cls}" draggable="true" data-civ="${esc(c)}" data-map="${esc(m)}">${i>0?`<button type="button" class="mv" data-mv="-1" aria-label="Subir ${esc(civLabel(c))}">‹</button>`:""}${esc(txt)}${i<civs.length-1?`<button type="button" class="mv" data-mv="1" aria-label="Bajar ${esc(civLabel(c))}">›</button>`:""}</span>`;
     }).join("");
-    h+=`<tr><td class="m">${esc(m)}</td><td>${cells?`<div class="dr-chips">${cells}</div>`:`<span class="note">Sin lista: añádela en «Preparar»</span>`}</td></tr>`;
+    h+=`<tr data-row="${esc(m)}"><td class="m">${esc(m)}</td><td>${cells?`<div class="dr-chips">${cells}</div>`:`<span class="note">Sin lista: añádela en «Preparar» o arrastra aquí una civi</span>`}</td></tr>`;
   });
+  // Tus picks que no están en ninguna lista: arrástralos a un mapa.
+  if(plan && plan.none.length) h+=`<tr data-row="-"><td class="m">Sin mapa</td><td><div class="dr-chips">${plan.none.map(c=>`<span class="dr-chip mine" draggable="true" data-civ="${esc(c)}" data-map="-">✓ ${esc(civLabel(c))}</span>`).join("")}</div></td></tr>`;
   box.innerHTML=h+`</tbody></table></div>`;
+}
+// Pasa una civi de la lista de un mapa a la de otro (en la posición indicada). Si ya la has pickeado, también cambia a qué mapa va.
+function transferCiv(from, civ, to, toIndex){
+  if(from===to) return to==="-" ? undefined : moveCiv(to, civ, toIndex);
+  const plan=D.draft && D.active==="civ" ? seriesPlan(D.draft, analyse(D.draft)) : null, isMine=!!(plan && plan.mine.includes(civ));
+  // «Sin mapa» solo admite civis que ya has pickeado, y no las quita de tus listas.
+  if(to==="-"){ if(isMine){ setAsg(civ,"-"); renderBoard(); renderLive(); } return; }
+  const p=parsePrefs(D.prefs);
+  if(from!=="-"){ const src=listFor(p,from).civs.filter(c=>c!==civ); setLine(from, src.map(civLabel).join(", ")); }
+  const dst=listFor(parsePrefs(D.prefs),to).civs.filter(c=>c!==civ); dst.splice(Math.max(0,Math.min(dst.length,toIndex)),0,civ); setLine(to, dst.map(civLabel).join(", "));
+  if(isMine) setAsg(civ, to);
+  renderPrep(); renderBoard(); renderLive(); syncText();
 }
 // Mueve una civi dentro de la lista de un mapa y la guarda.
 function moveCiv(map, civ, toIndex){
@@ -1588,16 +1603,24 @@ $("#drCivGo").onclick = ()=>setCivCode($("#drCivCode").value);
 // Arrastrar civis para cambiar el orden de preferencia (dentro del mismo mapa).
 let dragging=null;
 $("#drLive").addEventListener("dragstart", e=>{ const ch=e.target.closest("[data-civ]"); if(!ch) return; dragging={civ:ch.dataset.civ, map:ch.dataset.map}; ch.classList.add("drag"); try{ e.dataTransfer.effectAllowed="move"; e.dataTransfer.setData("text/plain", dragging.civ); }catch(x){} });
-$("#drLive").addEventListener("dragover", e=>{ const ch=e.target.closest("[data-civ]"); if(dragging && ch && ch.dataset.map===dragging.map) e.preventDefault(); });
-$("#drLive").addEventListener("drop", e=>{
-  const ch=e.target.closest("[data-civ]"); if(!dragging || !ch || ch.dataset.map!==dragging.map) return;
-  e.preventDefault();
-  const list=listFor(parsePrefs(D.prefs), dragging.map).civs, to=list.indexOf(ch.dataset.civ);
-  const r=ch.getBoundingClientRect(), after=e.clientX > r.left + r.width/2, from=list.indexOf(dragging.civ);
-  let idx=to+(after?1:0); if(from<idx) idx--;
-  const d=dragging; dragging=null; moveCiv(d.map, d.civ, idx);
+$("#drLive").addEventListener("dragover", e=>{
+  const row=e.target.closest("[data-row]"); if(!dragging || !row) return;
+  e.preventDefault(); document.querySelectorAll("#drLive tr.dropok").forEach(x=>{ if(x!==row) x.classList.remove("dropok"); }); row.classList.add("dropok");
 });
-$("#drLive").addEventListener("dragend", ()=>{ dragging=null; document.querySelectorAll(".dr-chip.drag").forEach(x=>x.classList.remove("drag")); });
+$("#drLive").addEventListener("drop", e=>{
+  const row=e.target.closest("[data-row]"); if(!dragging || !row) return;
+  e.preventDefault();
+  const to=row.dataset.row, ch=e.target.closest("[data-civ]"), d=dragging; dragging=null;
+  const list=to==="-"?[]:listFor(parsePrefs(D.prefs), to).civs;
+  let idx=list.length;
+  if(ch && ch.dataset.map===to){
+    const r=ch.getBoundingClientRect(), after=e.clientX > r.left + r.width/2;
+    idx=list.indexOf(ch.dataset.civ)+(after?1:0);
+    const from=list.indexOf(d.civ); if(d.map===to && from>=0 && from<idx) idx--;
+  }
+  transferCiv(d.map, d.civ, to, idx);
+});
+$("#drLive").addEventListener("dragend", ()=>{ dragging=null; document.querySelectorAll("#drLive .drag, #drLive .dropok").forEach(x=>x.classList.remove("drag","dropok")); });
 $("#drSize").value=String(D.size);
 $("#drSize").onchange = e=>{ D.size=Number(e.target.value)||1; save("size",D.size); renderAll(); };
 // Arrastrar una civi pickeada de un mapa a otro (o a «Sin mapa»).
