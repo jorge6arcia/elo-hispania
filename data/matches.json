@@ -7448,5 +7448,61 @@
   ],
   "ts": 1796078829000,
   "winner": 1
+ },
+ "aoe-525107275": {
+  "aoeMatchId": 525107275,
+  "civs": {
+   "p-10721552": "Bengalis",
+   "p-10728048": "Berbers",
+   "p-18747331": "Portuguese",
+   "p-215042": "Malians",
+   "p-2871715": "Italians",
+   "p-6347572": "Dravidians"
+  },
+  "date": "2026-12-02",
+  "durationSec": 1841,
+  "lobby": "clan wars",
+  "map": "CW7 Nomad (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-2871715",
+   "p-10721552",
+   "p-10728048"
+  ],
+  "team2": [
+   "p-6347572",
+   "p-215042",
+   "p-18747331"
+  ],
+  "ts": 1796240400000,
+  "winner": 1
+ },
+ "aoe-525114283": {
+  "aoeMatchId": 525114283,
+  "civs": {
+   "p-10721552": "Japanese",
+   "p-10728048": "Persians",
+   "p-18747331": "Saxons",
+   "p-215042": "Varangians",
+   "p-2871715": "Maya",
+   "p-6347572": "Jurchens"
+  },
+  "date": "2026-12-02",
+  "durationSec": 2434,
+  "lobby": "clan wars",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-10721552",
+   "p-10728048",
+   "p-2871715"
+  ],
+  "team2": [
+   "p-18747331",
+   "p-215042",
+   "p-6347572"
+  ],
+  "ts": 1796242559000,
+  "winner": 1
  }
 }
