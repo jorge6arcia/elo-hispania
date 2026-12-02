@@ -150,13 +150,7 @@ svg.spark text{font:600 11px var(--cond);fill:var(--muted)}
 .ehist .it span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Draft: asistente de civis por mapa */
 #v-draft .grid2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-@media (max-width:820px){#v-draft .grid2{grid-template-columns:minmax(0,1fr)}}
-/* Pantalla ancha: tablero a la izquierda y tus civis / preparar a la derecha, todo a la vista */
-@media (min-width:1300px){
-  #v-draft:not([hidden]){display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
-  #v-draft > .grid2{margin-top:0!important;grid-template-columns:minmax(0,1fr)}
-}
-.dr-in{display:flex;gap:8px}
+@media (max-width:820px){#v-draft .grid2{grid-template-columns:minmax(0,1fr)}}.dr-in{display:flex;gap:8px}
 .dr-in input{flex:1}
 .dr-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:6px;vertical-align:middle}
 .dr-dot.on{background:var(--win)}
