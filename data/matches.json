@@ -7588,5 +7588,117 @@
   ],
   "ts": 1796330209000,
   "winner": 2
+ },
+ "aoe-525320834": {
+  "aoeMatchId": 525320834,
+  "civs": {
+   "p-13714194": "Malay",
+   "p-16504982": "Koreans",
+   "p-17170708": "Berbers",
+   "p-305399": "Wu",
+   "p-3319907": "Portuguese",
+   "p-6161511": "Lithuanians"
+  },
+  "date": "2026-12-03",
+  "durationSec": 2221,
+  "lobby": "CW7 Comando Kbra vs Uxmal",
+  "map": "CW7 Crescent (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-17170708",
+   "p-13714194",
+   "p-305399"
+  ],
+  "team2": [
+   "p-6161511",
+   "p-16504982",
+   "p-3319907"
+  ],
+  "ts": 1796332107000,
+  "winner": 1
+ },
+ "aoe-525325142": {
+  "aoeMatchId": 525325142,
+  "civs": {
+   "p-12271904": "Bengalis",
+   "p-18313886": "Romans",
+   "p-19702504": "Portuguese",
+   "p-21392940": "Byzantines",
+   "p-22336597": "Vikings",
+   "p-4712135": "Spanish"
+  },
+  "date": "2026-12-03",
+  "durationSec": 1966,
+  "lobby": "CW7 - MANKOMUNISTAS vs DINAMIC B",
+  "map": "CW7 Crescent (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-4712135",
+   "p-21392940",
+   "p-22336597"
+  ],
+  "team2": [
+   "p-12271904",
+   "p-18313886",
+   "p-19702504"
+  ],
+  "ts": 1796333328000,
+  "winner": 1
+ },
+ "aoe-525330092": {
+  "aoeMatchId": 525330092,
+  "civs": {
+   "p-13714194": "Bohemians",
+   "p-16504982": "Shu",
+   "p-17170708": "Khmer",
+   "p-305399": "Bengalis",
+   "p-3319907": "Magyars",
+   "p-5114545": "Inca"
+  },
+  "date": "2026-12-03",
+  "durationSec": 2765,
+  "lobby": "CW7 Comando Kbra vs Uxmal",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-17170708",
+   "p-13714194",
+   "p-305399"
+  ],
+  "team2": [
+   "p-5114545",
+   "p-3319907",
+   "p-16504982"
+  ],
+  "ts": 1796334745000,
+  "winner": 1
+ },
+ "aoe-525333655": {
+  "aoeMatchId": 525333655,
+  "civs": {
+   "p-18313886": "Muisca",
+   "p-1914324": "Saxons",
+   "p-19702504": "Sicilians",
+   "p-24274928": "Maya",
+   "p-2969298": "Berbers",
+   "p-3403169": "Shu"
+  },
+  "date": "2026-12-03",
+  "durationSec": 1871,
+  "lobby": "CW7 DYNb vs Mankomunistas",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1914324",
+   "p-3403169",
+   "p-2969298"
+  ],
+  "team2": [
+   "p-24274928",
+   "p-19702504",
+   "p-18313886"
+  ],
+  "ts": 1796335871000,
+  "winner": 1
  }
 }
