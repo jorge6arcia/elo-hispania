@@ -7532,5 +7532,61 @@
   ],
   "ts": 1796245699000,
   "winner": 2
+ },
+ "aoe-525309500": {
+  "aoeMatchId": 525309500,
+  "civs": {
+   "p-12271904": "Jurchens",
+   "p-1914324": "Inca",
+   "p-19702504": "Aztecs",
+   "p-21392940": "Malay",
+   "p-24274928": "Armenians",
+   "p-2969298": "Franks"
+  },
+  "date": "2026-12-03",
+  "durationSec": 1137,
+  "lobby": "CW7 DYNb vs Mankomunistas",
+  "map": "CW7 Socotra (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-2969298",
+   "p-1914324",
+   "p-21392940"
+  ],
+  "team2": [
+   "p-24274928",
+   "p-19702504",
+   "p-12271904"
+  ],
+  "ts": 1796328377000,
+  "winner": 1
+ },
+ "aoe-525315398": {
+  "aoeMatchId": 525315398,
+  "civs": {
+   "p-12271904": "Mapuche",
+   "p-18313886": "Georgians",
+   "p-1914324": "Gurjaras",
+   "p-19702504": "Dravidians",
+   "p-22336597": "Malians",
+   "p-2969298": "Huns"
+  },
+  "date": "2026-12-03",
+  "durationSec": 2479,
+  "lobby": "CW7 DYNb vs Mankomunistas",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-2969298",
+   "p-22336597",
+   "p-1914324"
+  ],
+  "team2": [
+   "p-19702504",
+   "p-18313886",
+   "p-12271904"
+  ],
+  "ts": 1796330209000,
+  "winner": 2
  }
 }
