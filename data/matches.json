@@ -7896,5 +7896,33 @@
   ],
   "ts": 1796412891000,
   "winner": 2
+ },
+ "aoe-525521528": {
+  "aoeMatchId": 525521528,
+  "civs": {
+   "p-15019418": "Georgians",
+   "p-15770941": "Tatars",
+   "p-18749773": "Japanese",
+   "p-1937895": "Tupi",
+   "p-2049371": "Malians",
+   "p-2589122": "Magyars"
+  },
+  "date": "2026-12-04",
+  "durationSec": 1798,
+  "lobby": "clan wars 7",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-18749773",
+   "p-2049371",
+   "p-2589122"
+  ],
+  "team2": [
+   "p-15770941",
+   "p-1937895",
+   "p-15019418"
+  ],
+  "ts": 1796415742000,
+  "winner": 2
  }
 }
