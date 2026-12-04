@@ -7700,5 +7700,89 @@
   ],
   "ts": 1796335871000,
   "winner": 1
+ },
+ "aoe-525339273": {
+  "aoeMatchId": 525339273,
+  "civs": {
+   "p-13714194": "Huns",
+   "p-16504982": "Georgians",
+   "p-17170708": "Wei",
+   "p-305399": "Malians",
+   "p-3319907": "Turks",
+   "p-5114545": "Byzantines"
+  },
+  "date": "2026-12-03",
+  "durationSec": 1659,
+  "lobby": "CW7 Comando Kbra vs Uxmal",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-17170708",
+   "p-305399",
+   "p-13714194"
+  ],
+  "team2": [
+   "p-3319907",
+   "p-5114545",
+   "p-16504982"
+  ],
+  "ts": 1796338148000,
+  "winner": 2
+ },
+ "aoe-525345274": {
+  "aoeMatchId": 525345274,
+  "civs": {
+   "p-13714194": "Japanese",
+   "p-16504982": "Saxons",
+   "p-17170708": "Hindustanis",
+   "p-305399": "Saracens",
+   "p-3319907": "Slavs",
+   "p-5114545": "Muisca"
+  },
+  "date": "2026-12-04",
+  "durationSec": 1831,
+  "lobby": "CW7 Comando Kbra vs Uxmal",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-13714194",
+   "p-17170708",
+   "p-305399"
+  ],
+  "team2": [
+   "p-16504982",
+   "p-5114545",
+   "p-3319907"
+  ],
+  "ts": 1796340231000,
+  "winner": 2
+ },
+ "aoe-525350980": {
+  "aoeMatchId": 525350980,
+  "civs": {
+   "p-13714194": "Vietnamese",
+   "p-16504982": "Vikings",
+   "p-17170708": "Franks",
+   "p-305399": "Armenians",
+   "p-3319907": "Romans",
+   "p-5114545": "Tatars"
+  },
+  "date": "2026-12-04",
+  "durationSec": 1080,
+  "lobby": "CW7 Comando Kbra vs Uxmal",
+  "map": "CW7 Socotra (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-13714194",
+   "p-305399",
+   "p-17170708"
+  ],
+  "team2": [
+   "p-5114545",
+   "p-3319907",
+   "p-16504982"
+  ],
+  "ts": 1796342481000,
+  "winner": 1
  }
 }
