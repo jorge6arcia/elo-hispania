@@ -662,6 +662,19 @@
   "profileId": "1988166",
   "region": ""
  },
+ "p-2049371": {
+  "approved": true,
+  "auto": true,
+  "clan": "GaoeG",
+  "country": "es",
+  "createdAt": 1796415747637,
+  "eloStart": 1213,
+  "eloStartDate": "2026-08-14T14:33:36.000Z",
+  "eloStartSource": "rm_1v1",
+  "nick": "|GaoeG|esparza",
+  "profileId": "2049371",
+  "region": ""
+ },
  "p-2081072": {
   "approved": true,
   "auto": true,
