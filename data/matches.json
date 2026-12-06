@@ -7924,5 +7924,33 @@
   ],
   "ts": 1796415742000,
   "winner": 2
+ },
+ "aoe-525972100": {
+  "aoeMatchId": 525972100,
+  "civs": {
+   "p-1131746": "Lithuanians",
+   "p-12465743": "Franks",
+   "p-1502305": "Goths",
+   "p-2286345": "Britons",
+   "p-232252": "Bengalis",
+   "p-3266401": "Turks"
+  },
+  "date": "2026-12-06",
+  "durationSec": 2231,
+  "lobby": "Cachopos Voladores VS Mankomuneros",
+  "map": "CW7 Fortress (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1131746",
+   "p-2286345",
+   "p-1502305"
+  ],
+  "team2": [
+   "p-3266401",
+   "p-12465743",
+   "p-232252"
+  ],
+  "ts": 1796571389000,
+  "winner": 2
  }
 }
