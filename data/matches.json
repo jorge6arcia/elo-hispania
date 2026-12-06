@@ -7952,5 +7952,61 @@
   ],
   "ts": 1796571389000,
   "winner": 2
+ },
+ "aoe-525983019": {
+  "aoeMatchId": 525983019,
+  "civs": {
+   "p-1136264": "Khitans",
+   "p-12465743": "Gurjaras",
+   "p-1502305": "Byzantines",
+   "p-2286345": "Burgundians",
+   "p-232252": "Magyars",
+   "p-3266401": "Ethiopians"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1840,
+  "lobby": "CW 7 Cachopos Voladores vs Mankomuneros",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-2286345",
+   "p-1502305",
+   "p-1136264"
+  ],
+  "team2": [
+   "p-12465743",
+   "p-3266401",
+   "p-232252"
+  ],
+  "ts": 1796574220000,
+  "winner": 2
+ },
+ "aoe-525991850": {
+  "aoeMatchId": 525991850,
+  "civs": {
+   "p-1136264": "Japanese",
+   "p-12465743": "Tupi",
+   "p-1472624": "Italians",
+   "p-1502305": "Malians",
+   "p-232252": "Chinese",
+   "p-3266401": "Wei"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1827,
+  "lobby": "CW 7 Cachopos Voladores vs Mankomuneros",
+  "map": "CW7 Nomad (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1136264",
+   "p-1472624",
+   "p-1502305"
+  ],
+  "team2": [
+   "p-3266401",
+   "p-12465743",
+   "p-232252"
+  ],
+  "ts": 1796576666000,
+  "winner": 1
  }
 }
