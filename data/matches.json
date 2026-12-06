@@ -8008,5 +8008,61 @@
   ],
   "ts": 1796576666000,
   "winner": 1
+ },
+ "aoe-525998326": {
+  "aoeMatchId": 525998326,
+  "civs": {
+   "p-1879291": "Georgians",
+   "p-197388": "Mapuche",
+   "p-2221150": "Jurchens",
+   "p-2626999": "Varangians",
+   "p-542233": "Vikings",
+   "p-841889": "Malians"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1339,
+  "lobby": "CW7",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-841889",
+   "p-2221150",
+   "p-542233"
+  ],
+  "team2": [
+   "p-1879291",
+   "p-2626999",
+   "p-197388"
+  ],
+  "ts": 1796579081000,
+  "winner": 2
+ },
+ "aoe-526000254": {
+  "aoeMatchId": 526000254,
+  "civs": {
+   "p-1136264": "Malay",
+   "p-12465743": "Georgians",
+   "p-1472624": "Dravidians",
+   "p-1502305": "Cumans",
+   "p-232252": "Vikings",
+   "p-3266401": "Shu"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1703,
+  "lobby": "CW 7 Cachopos Voladores vs Mankomuneros",
+  "map": "CW7 Crescent (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1472624",
+   "p-1136264",
+   "p-1502305"
+  ],
+  "team2": [
+   "p-3266401",
+   "p-232252",
+   "p-12465743"
+  ],
+  "ts": 1796578996000,
+  "winner": 1
  }
 }
