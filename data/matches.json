@@ -8204,5 +8204,89 @@
   ],
   "ts": 1796583019000,
   "winner": 1
+ },
+ "aoe-526023587": {
+  "aoeMatchId": 526023587,
+  "civs": {
+   "p-1848728": "Poles",
+   "p-197388": "Saracens",
+   "p-2221150": "Burgundians",
+   "p-2626999": "Maya",
+   "p-542233": "Ethiopians",
+   "p-841889": "Britons"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1417,
+  "lobby": "CW7",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-841889",
+   "p-542233",
+   "p-2221150"
+  ],
+  "team2": [
+   "p-197388",
+   "p-1848728",
+   "p-2626999"
+  ],
+  "ts": 1796584775000,
+  "winner": 2
+ },
+ "aoe-526024544": {
+  "aoeMatchId": 526024544,
+  "civs": {
+   "p-12264186": "Wei",
+   "p-12278112": "Georgians",
+   "p-1382231": "Vietnamese",
+   "p-1840848": "Japanese",
+   "p-217558": "Gurjaras",
+   "p-810914": "Dravidians"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1124,
+  "lobby": "CW7 Semifinal Oro",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-810914",
+   "p-12278112",
+   "p-217558"
+  ],
+  "team2": [
+   "p-12264186",
+   "p-1840848",
+   "p-1382231"
+  ],
+  "ts": 1796585050000,
+  "winner": 1
+ },
+ "aoe-526031738": {
+  "aoeMatchId": 526031738,
+  "civs": {
+   "p-12264186": "Malians",
+   "p-12278112": "Spanish",
+   "p-1382231": "Vikings",
+   "p-1840848": "Wu",
+   "p-217558": "Italians",
+   "p-810914": "Portuguese"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1633,
+  "lobby": "CW7 Semifinal Oro",
+  "map": "CW7 Crescent (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-12278112",
+   "p-217558",
+   "p-810914"
+  ],
+  "team2": [
+   "p-1382231",
+   "p-1840848",
+   "p-12264186"
+  ],
+  "ts": 1796586603000,
+  "winner": 1
  }
 }
