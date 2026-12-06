@@ -8064,5 +8064,145 @@
   ],
   "ts": 1796578996000,
   "winner": 1
+ },
+ "aoe-526008497": {
+  "aoeMatchId": 526008497,
+  "civs": {
+   "p-1879291": "Berbers",
+   "p-197388": "Franks",
+   "p-2221150": "Celts",
+   "p-2626999": "Portuguese",
+   "p-542233": "Slavs",
+   "p-841889": "Turks"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1345,
+  "lobby": "CW7",
+  "map": "CW7 Fortress (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-841889",
+   "p-2221150",
+   "p-542233"
+  ],
+  "team2": [
+   "p-2626999",
+   "p-1879291",
+   "p-197388"
+  ],
+  "ts": 1796580912000,
+  "winner": 2
+ },
+ "aoe-526008771": {
+  "aoeMatchId": 526008771,
+  "civs": {
+   "p-1136264": "Hindustanis",
+   "p-12465743": "Khmer",
+   "p-1472624": "Saracens",
+   "p-1502305": "Mongols",
+   "p-232252": "Maya",
+   "p-3266401": "Inca"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1177,
+  "lobby": "CW 7 Cachopos Voladores vs Mankomuneros",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1472624",
+   "p-1136264",
+   "p-1502305"
+  ],
+  "team2": [
+   "p-232252",
+   "p-12465743",
+   "p-3266401"
+  ],
+  "ts": 1796581062000,
+  "winner": 2
+ },
+ "aoe-526010749": {
+  "aoeMatchId": 526010749,
+  "civs": {
+   "p-12264186": "Romans",
+   "p-12278112": "Sicilians",
+   "p-1840848": "Ethiopians",
+   "p-217558": "Inca",
+   "p-2859826": "Tatars",
+   "p-810914": "Koreans"
+  },
+  "date": "2026-12-06",
+  "durationSec": 807,
+  "lobby": "CW7 Semifinal Oro",
+  "map": "CW7 Socotra (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-12278112",
+   "p-217558",
+   "p-810914"
+  ],
+  "team2": [
+   "p-1840848",
+   "p-2859826",
+   "p-12264186"
+  ],
+  "ts": 1796581726000,
+  "winner": 2
+ },
+ "aoe-526015221": {
+  "aoeMatchId": 526015221,
+  "civs": {
+   "p-1848728": "Burmese",
+   "p-1879291": "Magyars",
+   "p-197388": "Huns",
+   "p-2221150": "Japanese",
+   "p-2574050": "Lithuanians",
+   "p-542233": "Malay"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1634,
+  "lobby": "CW7",
+  "map": "CW7 Nomad (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-542233",
+   "p-2574050",
+   "p-2221150"
+  ],
+  "team2": [
+   "p-197388",
+   "p-1848728",
+   "p-1879291"
+  ],
+  "ts": 1796582654000,
+  "winner": 1
+ },
+ "aoe-526016148": {
+  "aoeMatchId": 526016148,
+  "civs": {
+   "p-12264186": "Hindustanis",
+   "p-12278112": "Huns",
+   "p-1382231": "Maya",
+   "p-217558": "Shu",
+   "p-2859826": "Byzantines",
+   "p-810914": "Saracens"
+  },
+  "date": "2026-12-06",
+  "durationSec": 1576,
+  "lobby": "CW7 Semifinal Oro",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-12278112",
+   "p-217558",
+   "p-810914"
+  ],
+  "team2": [
+   "p-1382231",
+   "p-2859826",
+   "p-12264186"
+  ],
+  "ts": 1796583019000,
+  "winner": 1
  }
 }
