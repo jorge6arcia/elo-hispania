@@ -8400,5 +8400,33 @@
   ],
   "ts": 1796681793000,
   "winner": 2
+ },
+ "aoe-526290561": {
+  "aoeMatchId": 526290561,
+  "civs": {
+   "p-1229488": "Saxons",
+   "p-1758789": "Vikings",
+   "p-2599637": "Portuguese",
+   "p-5829315": "Slavs",
+   "p-8179071": "Malians",
+   "p-903143": "Byzantines"
+  },
+  "date": "2026-12-07",
+  "durationSec": 1352,
+  "lobby": "Clan Wars - Potassium vs DK",
+  "map": "CW7 Crescent (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-5829315",
+   "p-1229488",
+   "p-1758789"
+  ],
+  "team2": [
+   "p-8179071",
+   "p-903143",
+   "p-2599637"
+  ],
+  "ts": 1796684326000,
+  "winner": 1
  }
 }
