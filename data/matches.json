@@ -8288,5 +8288,61 @@
   ],
   "ts": 1796586603000,
   "winner": 1
+ },
+ "aoe-526260923": {
+  "aoeMatchId": 526260923,
+  "civs": {
+   "p-1229488": "Wei",
+   "p-2599637": "Georgians",
+   "p-4566248": "Dravidians",
+   "p-5829315": "Tupi",
+   "p-8179071": "Vietnamese",
+   "p-903143": "Bengalis"
+  },
+  "date": "2026-12-07",
+  "durationSec": 1606,
+  "lobby": "Clan Wars - Potassium vs DK",
+  "map": "CW7 Nomad (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1229488",
+   "p-4566248",
+   "p-5829315"
+  ],
+  "team2": [
+   "p-903143",
+   "p-8179071",
+   "p-2599637"
+  ],
+  "ts": 1796675571000,
+  "winner": 1
+ },
+ "aoe-526268623": {
+  "aoeMatchId": 526268623,
+  "civs": {
+   "p-1229488": "Inca",
+   "p-2299693": "Teutons",
+   "p-2599637": "Ethiopians",
+   "p-5829315": "Armenians",
+   "p-8179071": "Varangians",
+   "p-903143": "Saracens"
+  },
+  "date": "2026-12-07",
+  "durationSec": 1533,
+  "lobby": "Clan Wars - Potassium vs DK",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-2299693",
+   "p-1229488",
+   "p-5829315"
+  ],
+  "team2": [
+   "p-8179071",
+   "p-903143",
+   "p-2599637"
+  ],
+  "ts": 1796678098000,
+  "winner": 2
  }
 }
