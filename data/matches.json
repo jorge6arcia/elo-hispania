@@ -8344,5 +8344,61 @@
   ],
   "ts": 1796678098000,
   "winner": 2
+ },
+ "aoe-526276503": {
+  "aoeMatchId": 526276503,
+  "civs": {
+   "p-1229488": "Shu",
+   "p-1758789": "Khmer",
+   "p-254537": "Aztecs",
+   "p-5829315": "Maya",
+   "p-8179071": "Jurchens",
+   "p-903143": "Bohemians"
+  },
+  "date": "2026-12-07",
+  "durationSec": 1111,
+  "lobby": "Clan Wars - Potassium vs DK",
+  "map": "CW7 Socotra (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-8179071",
+   "p-903143",
+   "p-254537"
+  ],
+  "team2": [
+   "p-1758789",
+   "p-5829315",
+   "p-1229488"
+  ],
+  "ts": 1796680188000,
+  "winner": 2
+ },
+ "aoe-526282262": {
+  "aoeMatchId": 526282262,
+  "civs": {
+   "p-1229488": "Italians",
+   "p-1758789": "Mongols",
+   "p-2599637": "Huns",
+   "p-5829315": "Sicilians",
+   "p-8179071": "Burgundians",
+   "p-903143": "Malay"
+  },
+  "date": "2026-12-07",
+  "durationSec": 1647,
+  "lobby": "Clan Wars - Potassium vs DK",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-5829315",
+   "p-1229488",
+   "p-1758789"
+  ],
+  "team2": [
+   "p-903143",
+   "p-2599637",
+   "p-8179071"
+  ],
+  "ts": 1796681793000,
+  "winner": 2
  }
 }
