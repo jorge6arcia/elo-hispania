@@ -8428,5 +8428,65 @@
   ],
   "ts": 1796684326000,
   "winner": 1
+ },
+ "aoe-526464663": {
+  "aoeMatchId": 526464663,
+  "civs": {
+   "p-18060565": "Khitans",
+   "p-2221150": "Chinese",
+   "p-478118": "Spanish",
+   "p-542233": "Tatars",
+   "p-5473258": "Vikings",
+   "p-5741031": "Turks",
+   "p-669752": "Italians",
+   "p-6742741": "Bengalis"
+  },
+  "date": "2026-12-08",
+  "durationSec": 2281,
+  "lobby": "Clan Wars VII Oro",
+  "map": "Capricious",
+  "source": "auto",
+  "team1": [
+   "p-5741031",
+   "p-478118",
+   "p-542233",
+   "p-669752"
+  ],
+  "team2": [
+   "p-18060565",
+   "p-6742741",
+   "p-5473258",
+   "p-2221150"
+  ],
+  "ts": 1796756895000,
+  "winner": 2
+ },
+ "aoe-526469320": {
+  "aoeMatchId": 526469320,
+  "civs": {
+   "p-110352": "Vikings",
+   "p-18410803": "Maya",
+   "p-230285": "Ethiopians",
+   "p-2775595": "Byzantines",
+   "p-4746585": "Burgundians",
+   "p-4756136": "Wei"
+  },
+  "date": "2026-12-08",
+  "durationSec": 2918,
+  "lobby": "CW Wololocos vs Rosaleda",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-18410803",
+   "p-110352",
+   "p-4756136"
+  ],
+  "team2": [
+   "p-4746585",
+   "p-230285",
+   "p-2775595"
+  ],
+  "ts": 1796758215000,
+  "winner": 2
  }
 }
