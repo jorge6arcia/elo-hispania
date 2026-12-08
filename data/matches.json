@@ -8488,5 +8488,33 @@
   ],
   "ts": 1796758215000,
   "winner": 2
+ },
+ "aoe-526486990": {
+  "aoeMatchId": 526486990,
+  "civs": {
+   "p-110352": "Britons",
+   "p-18410803": "Tupi",
+   "p-230285": "Chinese",
+   "p-2775595": "Mongols",
+   "p-2951669": "Lithuanians",
+   "p-4872369": "Franks"
+  },
+  "date": "2026-12-08",
+  "durationSec": 1404,
+  "lobby": "cw 7 wololocos vs rosaleda fc",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-18410803",
+   "p-2951669",
+   "p-110352"
+  ],
+  "team2": [
+   "p-2775595",
+   "p-230285",
+   "p-4872369"
+  ],
+  "ts": 1796762469000,
+  "winner": 2
  }
 }
