@@ -8516,5 +8516,145 @@
   ],
   "ts": 1796762469000,
   "winner": 2
+ },
+ "aoe-527345142": {
+  "aoeMatchId": 527345142,
+  "civs": {
+   "p-10721552": "Tupi",
+   "p-10728048": "Huns",
+   "p-12278112": "Tatars",
+   "p-217558": "Inca",
+   "p-2871715": "Wu",
+   "p-810914": "Bohemians"
+  },
+  "date": "2026-12-12",
+  "durationSec": 1244,
+  "lobby": "clan wars",
+  "map": "CW7 Socotra (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-2871715",
+   "p-10721552",
+   "p-10728048"
+  ],
+  "team2": [
+   "p-12278112",
+   "p-217558",
+   "p-810914"
+  ],
+  "ts": 1797104255000,
+  "winner": 2
+ },
+ "aoe-527351387": {
+  "aoeMatchId": 527351387,
+  "civs": {
+   "p-10721552": "Shu",
+   "p-10728048": "Romans",
+   "p-12278112": "Slavs",
+   "p-217558": "Saxons",
+   "p-2871715": "Byzantines",
+   "p-810914": "Maya"
+  },
+  "date": "2026-12-12",
+  "durationSec": 1308,
+  "lobby": "clan wars",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-810914",
+   "p-217558",
+   "p-12278112"
+  ],
+  "team2": [
+   "p-10721552",
+   "p-2871715",
+   "p-10728048"
+  ],
+  "ts": 1797105922000,
+  "winner": 2
+ },
+ "aoe-527358652": {
+  "aoeMatchId": 527358652,
+  "civs": {
+   "p-10721552": "Japanese",
+   "p-10728048": "Georgians",
+   "p-12278112": "Hindustanis",
+   "p-217558": "Mapuche",
+   "p-2871715": "Portuguese",
+   "p-810914": "Dravidians"
+  },
+  "date": "2026-12-12",
+  "durationSec": 2201,
+  "lobby": "clan wars",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-12278112",
+   "p-217558",
+   "p-810914"
+  ],
+  "team2": [
+   "p-2871715",
+   "p-10721552",
+   "p-10728048"
+  ],
+  "ts": 1797107626000,
+  "winner": 1
+ },
+ "aoe-527366813": {
+  "aoeMatchId": 527366813,
+  "civs": {
+   "p-10179079": "Koreans",
+   "p-1342495": "Tupi",
+   "p-1758789": "Huns",
+   "p-236313": "Magyars",
+   "p-2598337": "Magyars",
+   "p-5829315": "Huns"
+  },
+  "date": "2026-12-12",
+  "durationSec": 2554,
+  "lobby": "Clan Wars - Potassium vs DK",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-5829315",
+   "p-1342495",
+   "p-2598337"
+  ],
+  "team2": [
+   "p-10179079",
+   "p-236313",
+   "p-1758789"
+  ],
+  "ts": 1797109670000,
+  "winner": 2
+ },
+ "aoe-527369287": {
+  "aoeMatchId": 527369287,
+  "civs": {
+   "p-10721552": "Vietnamese",
+   "p-10728048": "Malians",
+   "p-12278112": "Bulgarians",
+   "p-217558": "Berbers",
+   "p-2871715": "Spanish",
+   "p-810914": "Turks"
+  },
+  "date": "2026-12-12",
+  "durationSec": 1485,
+  "lobby": "clan wars",
+  "map": "CW7 Nomad (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-10728048",
+   "p-10721552",
+   "p-2871715"
+  ],
+  "team2": [
+   "p-217558",
+   "p-12278112",
+   "p-810914"
+  ],
+  "ts": 1797110483000,
+  "winner": 2
  }
 }
