@@ -8656,5 +8656,145 @@
   ],
   "ts": 1797110483000,
   "winner": 2
+ },
+ "aoe-527607991": {
+  "aoeMatchId": 527607991,
+  "civs": {
+   "p-1554380": "Britons",
+   "p-1848728": "Teutons",
+   "p-197388": "Maya",
+   "p-256609": "Magyars",
+   "p-260973": "Romans",
+   "p-279036": "Malians"
+  },
+  "date": "2026-12-13",
+  "durationSec": 979,
+  "lobby": "CW VI FINAL",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1848728",
+   "p-197388",
+   "p-256609"
+  ],
+  "team2": [
+   "p-1554380",
+   "p-260973",
+   "p-279036"
+  ],
+  "ts": 1797190575000,
+  "winner": 2
+ },
+ "aoe-527614001": {
+  "aoeMatchId": 527614001,
+  "civs": {
+   "p-1554380": "Wu",
+   "p-1879291": "Byzantines",
+   "p-197388": "Georgians",
+   "p-2626999": "Portuguese",
+   "p-279036": "Varangians",
+   "p-3126202": "Huns"
+  },
+  "date": "2026-12-13",
+  "durationSec": 2106,
+  "lobby": "cw7 final",
+  "map": "CW7 Crescent (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-197388",
+   "p-1879291",
+   "p-2626999"
+  ],
+  "team2": [
+   "p-279036",
+   "p-1554380",
+   "p-3126202"
+  ],
+  "ts": 1797191964000,
+  "winner": 1
+ },
+ "aoe-527624021": {
+  "aoeMatchId": 527624021,
+  "civs": {
+   "p-1554380": "Wei",
+   "p-1879291": "Vikings",
+   "p-197388": "Burmese",
+   "p-256609": "Hindustanis",
+   "p-279036": "Jurchens",
+   "p-340055": "Gurjaras"
+  },
+  "date": "2026-12-13",
+  "durationSec": 1691,
+  "lobby": "CW VI FINAL",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-197388",
+   "p-1879291",
+   "p-256609"
+  ],
+  "team2": [
+   "p-1554380",
+   "p-340055",
+   "p-279036"
+  ],
+  "ts": 1797194381000,
+  "winner": 2
+ },
+ "aoe-527633722": {
+  "aoeMatchId": 527633722,
+  "civs": {
+   "p-1848728": "Italians",
+   "p-197388": "Bengalis",
+   "p-256609": "Lithuanians",
+   "p-279036": "Celts",
+   "p-3126202": "Franks",
+   "p-340055": "Turks"
+  },
+  "date": "2026-12-13",
+  "durationSec": 1407,
+  "lobby": "R1 vs Conquis",
+  "map": "CW7 Fortress (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-197388",
+   "p-1848728",
+   "p-256609"
+  ],
+  "team2": [
+   "p-340055",
+   "p-279036",
+   "p-3126202"
+  ],
+  "ts": 1797196708000,
+  "winner": 1
+ },
+ "aoe-527640439": {
+  "aoeMatchId": 527640439,
+  "civs": {
+   "p-1554380": "Bohemians",
+   "p-197388": "Armenians",
+   "p-256609": "Poles",
+   "p-260973": "Slavs",
+   "p-2626999": "Inca",
+   "p-279036": "Ethiopians"
+  },
+  "date": "2026-12-13",
+  "durationSec": 3492,
+  "lobby": "CW VII FINAL",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-256609",
+   "p-197388",
+   "p-2626999"
+  ],
+  "team2": [
+   "p-279036",
+   "p-260973",
+   "p-1554380"
+  ],
+  "ts": 1797198529000,
+  "winner": 2
  }
 }
