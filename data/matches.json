@@ -8796,5 +8796,145 @@
   ],
   "ts": 1797198529000,
   "winner": 2
+ },
+ "aoe-527831680": {
+  "aoeMatchId": 527831680,
+  "civs": {
+   "p-15019418": "Hindustanis",
+   "p-15770941": "Bohemians",
+   "p-1937895": "Burmese",
+   "p-2152015": "Poles",
+   "p-4566248": "Inca",
+   "p-5829315": "Bengalis"
+  },
+  "date": "2026-12-14",
+  "durationSec": 2210,
+  "lobby": "Clan Wars - Potados vs PNAL",
+  "map": "CW7 Fortress (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-4566248",
+   "p-5829315",
+   "p-2152015"
+  ],
+  "team2": [
+   "p-1937895",
+   "p-15770941",
+   "p-15019418"
+  ],
+  "ts": 1797280876000,
+  "winner": 2
+ },
+ "aoe-527841059": {
+  "aoeMatchId": 527841059,
+  "civs": {
+   "p-1229488": "Koreans",
+   "p-15019418": "Georgians",
+   "p-15770941": "Aztecs",
+   "p-1758789": "Magyars",
+   "p-1937895": "Tupi",
+   "p-2152015": "Malay"
+  },
+  "date": "2026-12-14",
+  "durationSec": 1043,
+  "lobby": "Clan Wars - Potados vs PNAL",
+  "map": "CW7 Socotra (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1229488",
+   "p-1758789",
+   "p-2152015"
+  ],
+  "team2": [
+   "p-1937895",
+   "p-15019418",
+   "p-15770941"
+  ],
+  "ts": 1797283604000,
+  "winner": 1
+ },
+ "aoe-527846291": {
+  "aoeMatchId": 527846291,
+  "civs": {
+   "p-1229488": "Byzantines",
+   "p-15019418": "Wei",
+   "p-15770941": "Mongols",
+   "p-1758789": "Berbers",
+   "p-1937895": "Muisca",
+   "p-5829315": "Huns"
+  },
+  "date": "2026-12-14",
+  "durationSec": 1579,
+  "lobby": "Clan Wars - Potassium vs PENAL",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-5829315",
+   "p-1229488",
+   "p-1758789"
+  ],
+  "team2": [
+   "p-1937895",
+   "p-15019418",
+   "p-15770941"
+  ],
+  "ts": 1797285275000,
+  "winner": 1
+ },
+ "aoe-527852308": {
+  "aoeMatchId": 527852308,
+  "civs": {
+   "p-1229488": "Vikings",
+   "p-15019418": "Japanese",
+   "p-15770941": "Vietnamese",
+   "p-1937895": "Khmer",
+   "p-2152015": "Armenians",
+   "p-5829315": "Slavs"
+  },
+  "date": "2026-12-14",
+  "durationSec": 1697,
+  "lobby": "Clan Wars - Potassium vs PENAL",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1229488",
+   "p-2152015",
+   "p-5829315"
+  ],
+  "team2": [
+   "p-1937895",
+   "p-15019418",
+   "p-15770941"
+  ],
+  "ts": 1797287423000,
+  "winner": 2
+ },
+ "aoe-527859126": {
+  "aoeMatchId": 527859126,
+  "civs": {
+   "p-15019418": "Varangians",
+   "p-15770941": "Portuguese",
+   "p-1758789": "Malians",
+   "p-1937895": "Wu",
+   "p-2152015": "Franks",
+   "p-5829315": "Gurjaras"
+  },
+  "date": "2026-12-15",
+  "durationSec": 1514,
+  "lobby": "Clan Wars - Potassium vs PENAL",
+  "map": "CW7 Crescent (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1758789",
+   "p-2152015",
+   "p-5829315"
+  ],
+  "team2": [
+   "p-15770941",
+   "p-1937895",
+   "p-15019418"
+  ],
+  "ts": 1797289781000,
+  "winner": 2
  }
 }
