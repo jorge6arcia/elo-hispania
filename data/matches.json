@@ -8936,5 +8936,61 @@
   ],
   "ts": 1797289781000,
   "winner": 2
+ },
+ "aoe-528025361": {
+  "aoeMatchId": 528025361,
+  "civs": {
+   "p-12465743": "Wu",
+   "p-13714194": "Koreans",
+   "p-17170708": "Sicilians",
+   "p-232252": "Georgians",
+   "p-305399": "Mongols",
+   "p-3266401": "Malians"
+  },
+  "date": "2026-12-15",
+  "durationSec": 1783,
+  "lobby": "CW7 Manko vs Uxmal",
+  "map": "CW7 Nomad (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-232252",
+   "p-3266401",
+   "p-12465743"
+  ],
+  "team2": [
+   "p-305399",
+   "p-17170708",
+   "p-13714194"
+  ],
+  "ts": 1797365397000,
+  "winner": 2
+ },
+ "aoe-528039311": {
+  "aoeMatchId": 528039311,
+  "civs": {
+   "p-12465743": "Berbers",
+   "p-13714194": "Ethiopians",
+   "p-17170708": "Hindustanis",
+   "p-232252": "Magyars",
+   "p-305399": "Jurchens",
+   "p-3266401": "Shu"
+  },
+  "date": "2026-12-15",
+  "durationSec": 1063,
+  "lobby": "CW7 Manko vs Uxmal",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-12465743",
+   "p-3266401",
+   "p-232252"
+  ],
+  "team2": [
+   "p-17170708",
+   "p-13714194",
+   "p-305399"
+  ],
+  "ts": 1797369745000,
+  "winner": 2
  }
 }
