@@ -8992,5 +8992,61 @@
   ],
   "ts": 1797369745000,
   "winner": 2
+ },
+ "aoe-528417838": {
+  "aoeMatchId": 528417838,
+  "civs": {
+   "p-1914324": "Tupi",
+   "p-21392940": "Koreans",
+   "p-230285": "Chinese",
+   "p-2775595": "Vietnamese",
+   "p-2969298": "Byzantines",
+   "p-4872369": "Huns"
+  },
+  "date": "2026-12-17",
+  "durationSec": 1295,
+  "lobby": "CW7 Final hierro",
+  "map": "CW7 Nomad (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1914324",
+   "p-21392940",
+   "p-2969298"
+  ],
+  "team2": [
+   "p-230285",
+   "p-4872369",
+   "p-2775595"
+  ],
+  "ts": 1797535518000,
+  "winner": 2
+ },
+ "aoe-528423321": {
+  "aoeMatchId": 528423321,
+  "civs": {
+   "p-1914324": "Shu",
+   "p-22336597": "Wei",
+   "p-230285": "Ethiopians",
+   "p-2775595": "Cumans",
+   "p-2969298": "Malians",
+   "p-4746585": "Burgundians"
+  },
+  "date": "2026-12-17",
+  "durationSec": 1153,
+  "lobby": "CW7 Final hierro",
+  "map": "CW7 Tres Leches (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-1914324",
+   "p-22336597",
+   "p-2969298"
+  ],
+  "team2": [
+   "p-2775595",
+   "p-230285",
+   "p-4746585"
+  ],
+  "ts": 1797537526000,
+  "winner": 1
  }
 }
