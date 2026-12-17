@@ -9048,5 +9048,61 @@
   ],
   "ts": 1797537526000,
   "winner": 1
+ },
+ "aoe-528430743": {
+  "aoeMatchId": 528430743,
+  "civs": {
+   "p-21392940": "Italians",
+   "p-22336597": "Slavs",
+   "p-230285": "Aztecs",
+   "p-3403169": "Saracens",
+   "p-4746585": "Teutons",
+   "p-593571": "Maya"
+  },
+  "date": "2026-12-17",
+  "durationSec": 1292,
+  "lobby": "CW VII Final Hierro",
+  "map": "CW7 Grand Bara (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-3403169",
+   "p-22336597",
+   "p-21392940"
+  ],
+  "team2": [
+   "p-4746585",
+   "p-230285",
+   "p-593571"
+  ],
+  "ts": 1797539461000,
+  "winner": 2
+ },
+ "aoe-528437079": {
+  "aoeMatchId": 528437079,
+  "civs": {
+   "p-1914324": "Saxons",
+   "p-2775595": "Franks",
+   "p-2969298": "Georgians",
+   "p-3403169": "Portuguese",
+   "p-4872369": "Wu",
+   "p-593571": "Britons"
+  },
+  "date": "2026-12-17",
+  "durationSec": 1494,
+  "lobby": "CW7 Final hierro",
+  "map": "CW7 Colosseum (Custom)",
+  "source": "auto",
+  "team1": [
+   "p-3403169",
+   "p-2969298",
+   "p-1914324"
+  ],
+  "team2": [
+   "p-2775595",
+   "p-593571",
+   "p-4872369"
+  ],
+  "ts": 1797541395000,
+  "winner": 2
  }
 }
