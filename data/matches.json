@@ -9132,5 +9132,33 @@
   ],
   "ts": 1797792939000,
   "winner": 1
+ },
+ "aoe-529374917": {
+  "aoeMatchId": 529374917,
+  "civs": {
+   "p-10179079": "Dravidians",
+   "p-1229488": "Inca",
+   "p-2152015": "Byzantines",
+   "p-236313": "Hindustanis",
+   "p-2598337": "Vietnamese",
+   "p-4566248": "Khmer"
+  },
+  "date": "2026-12-21",
+  "durationSec": 2510,
+  "lobby": "Clan Wars - Potados vs PNAL",
+  "map": "African Clearing",
+  "source": "auto",
+  "team1": [
+   "p-2152015",
+   "p-2598337",
+   "p-236313"
+  ],
+  "team2": [
+   "p-1229488",
+   "p-4566248",
+   "p-10179079"
+  ],
+  "ts": 1797891276000,
+  "winner": 1
  }
 }
